@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نڤیسینگەها هەڤاڵ — GoldHEN Hub (PS4 &amp; PS5)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #0d1526;
+      --card: rgba(16, 26, 46, 0.88);
+      --card-2: rgba(21, 34, 59, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #3b82f6;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.16), transparent 40%),
+        linear-gradient(180deg, var(--bg) 0%, #050811 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: #041019;
+      font-weight: 900;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #03150e;
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 14px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.92) 45%, rgba(59, 130, 246, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      border: none;
+    }
+
+    .btn-wa {
+      background: rgba(22, 163, 74, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    /* Quick Hub Strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .quick-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Quick Launcher Box */
+    .launcher-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .launcher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tag-korek {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .phone-box {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .phone-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #34d399;
+      direction: ltr;
+    }
+
+    /* Section Headings */
+    .section-title {
+      margin-top: 24px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      font-size: 1.2rem;
+    }
+
+    .badge-chip {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-weight: 700;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .model-code {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Firmware Selector */
+    .fw-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .fw-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .fw-btn.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .fw-banner {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+    }
+
+    /* Workflows */
+    .workflow-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .step-item {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #03150e;
+      font-weight: 900;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #03150e;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">▶</div>
+        <div>
+          <div>نڤیسینگەها هەڤاڵ</div>
+          <div class="brand-sub">07504094862 • GoldHEN Hub</div>
+        </div>
+      </div>
+      <div class="lang-group">
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+        <button class="lang-btn" onclick="setLang('ar', this)">عربي</button>
+        <button class="lang-btn active" onclick="setLang('ku', this)">کوردی</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="pill">● ویبسایتێ تایبەت ب تاقی هەڤاڵ — نڤیسینگەها هەڤاڵ</span>
+        <span class="pill">PS4 &amp; PS5 • ب شەبەکە و بێ شەبەکە</span>
+      </div>
+      <h1>پۆرتاڵێ GoldHEN یێ بۆ هەمی مۆدێل و فێرموێرێن PS4 &amp; PS5</h1>
+      <p>
+        ناڤەندا تایبەت و پێشکەفتی یا PS4 و PS5 ب GoldHEN و هەمی مۆدێل و فێرموێران • ب شەبەکە و بێ شەبەکە.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-call" href="tel:07504094862">📞 تەلەفۆن بکە 07504094862</a>
+        <a class="btn btn-wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">💬 نامە ل واتسئەپ ب</a>
+        <a class="btn btn-secondary" href="#contact">پشتگیریا فێرموێران</a>
+      </div>
+
+      <div class="quick-grid">
+        <a class="quick-card" href="#models">
+          <strong>هەمی مۆدێل</strong>
+          <span>PS4 Fat/Slim/Pro &amp; PS5</span>
+        </a>
+        <a class="quick-card" href="#firmwares">
+          <strong>هەمی فێرموێران</strong>
+          <span>5.05 - 11.00+ &amp; PS5</span>
+        </a>
+        <a class="quick-card" href="#workflows">
+          <strong>بێ شەبەکە (Offline)</strong>
+          <span>USB, Cache &amp; Local</span>
+        </a>
+        <a class="quick-card" href="#workflows">
+          <strong>ب شەبەکە (Online)</strong>
+          <span>Host &amp; DNS Setup</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Launcher & Phone -->
+    <section class="launcher-box" id="launcher">
+      <div class="launcher-header">
+        <div>
+          <h3>ناڤەندا سەرەکی • نڤیسینگەها هەڤاڵ</h3>
+          <p class="brand-sub">ژمارا کۆرەکی (تەلەفۆن و واتسئەپ)</p>
+        </div>
+        <span class="tag-korek">کۆرەک (Korek)</span>
+      </div>
+
+      <div class="phone-box">
+        <span class="phone-num" id="phoneNumber">07504094862</span>
+        <button class="btn btn-secondary" onclick="copyPhone()">📋 کۆپی بکە</button>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-call" href="tel:07504094862">📞 تەلەفۆن بکە</a>
+        <a class="btn btn-wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">💬 نامە ل واتسئەپ</a>
+      </div>
+    </section>
+
+    <!-- PlayStation Models -->
+    <section id="models">
+      <div class="section-title">
+        <h2>هەمی مۆدێلێن PlayStation (PS4 &amp; PS5)</h2>
+        <span class="badge-chip">ALL PLAYSTATION MODELS</span>
+      </div>
+      <p class="brand-sub" style="margin-bottom: 12px;">
+        ژ نڤیسینگەها هەڤاڵ تێبینی و ڕێنمای بۆ هەمی مۆدێلێن PS4 و PS5 دهێنە دان ب گۆرەی وەشانا سیستەمی و شێوازێ کارکرنا GoldHEN و Homebrew.
+      </p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="model-code">CUH-1000/1100/1200</span>
+            <span class="status-tag">PS4 FAT</span>
+          </div>
+          <h3>PS4 Fat (CUH-1000 / 1100 / 1200)</h3>
+          <p>مۆدێلێن سەرەکی یێن PS4؛ پشتەڤانیا GoldHEN دکەن د گەل گۆرەی وەشانا Firmware ب هەردوو شێوازان ب شەبەکە و بێ شەبەکە.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="model-code">CUH-2xxx</span>
+            <span class="status-tag">PS4 SLIM</span>
+          </div>
+          <h3>PS4 Slim</h3>
+          <p>وەشانا تەنکتر و کێمتر وزەبەر یا PS4؛ گونجایە بۆ PKG Plugins و FTP و کارکرنا ب شەبەکە یان Cache.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="model-code">CUH-7xxx</span>
+            <span class="status-tag">PS4 PRO</span>
+          </div>
+          <h3>PS4 Pro</h3>
+          <p>هێزا گرافیکی بلندتر بۆ یاریان؛ پشتەڤانیا GoldHEN دکەت ب ئێکگرتن د گەل Boost/Fan دکەت ل گۆرەی وەشانا سیستەمی.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="model-code">Disc/Dig/Slim/Pro</span>
+            <span class="status-tag">PS5 ALL</span>
+          </div>
+          <h3>PS5 Disc / Digital / Slim / Pro</h3>
+          <p>زانیاری و پشکنینا تایبەت تو هەمی جۆرێن PS5 ل گۆرەی وەشانا Firmware و ئامرازێن گونجای یێن Exploit و Homebrew.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Firmwares -->
+    <section id="firmwares">
+      <div class="section-title">
+        <h2>هەمی فێرموێرێن Firmware و پشکەنەری تایبەت</h2>
+        <span class="badge-chip">ALL FIRMWARE VERSIONS &amp; CHECKER</span>
+      </div>
+      <p class="brand-sub" style="margin-bottom: 12px;">
+        ل فێرموێرێن (5.05، 6.72، 7.02، 7.55، 9.00 و 11.00) هەما فێرموێرێن د بێن ل PS4 و PS5 فێرموێرا خۆ هەلبژێرە یان بپشکنە دا زانیاری و شێوازێ گونجای ببینی.
+      </p>
+
+      <div class="fw-bar" id="fwButtons">
+        <button class="fw-btn" onclick="selectFw('5.05 & 6.72', 'زۆر جێگیر', 'بێ شەبەکە + Cache + USB', this)">5.05 &amp; 6.72</button>
+        <button class="fw-btn" onclick="selectFw('7.02 & 7.55', 'پشتەڤانیکری', 'ب شەبەکە + بێ شەبەکە', this)">7.02 &amp; 7.55</button>
+        <button class="fw-btn active" onclick="selectFw('9.00', 'بەرنیاس و چالاک', 'ب شەبەکە + بێ شەبەکە', this)">9.00</button>
+        <button class="fw-btn" onclick="selectFw
