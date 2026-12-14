@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نڤیسینگەها هەڤال</title>
+  <title>نڤیسینگەها هەڤال • PS4 GoldHEN</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,187 +14,217 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(160deg, #0b1933 0%, #091224 55%, #050a14 100%);
+      background: radial-gradient(circle at 75% 20%, #1d4ed8 0%, #0d2247 45%, #071226 100%);
       color: #f8fafc;
+      padding: 24px;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px;
     }
 
-    .panel {
+    .wrap {
       width: 100%;
-      max-width: 740px;
-      background: rgba(15, 27, 51, 0.94);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      max-width: 980px;
     }
 
-    .top-tag {
+    .topbar {
       display: flex;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .top-tag span {
-      background: #1e40af;
-      color: #eff6ff;
-      font-size: 13px;
-      font-weight: bold;
-      padding: 6px 16px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-      direction: ltr;
-    }
-
-    .title {
-      text-align: center;
-      font-size: 30px;
-      font-weight: bold;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 20px;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .meta-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .meta-label {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 5px;
-    }
-
-    .meta-text {
-      font-size: 15px;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .meta-phone {
-      font-size: 17px;
-      font-weight: bold;
-      color: #93c5fd;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .box {
-      background: rgba(9, 17, 34, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      background: rgba(8, 19, 41, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.22);
       border-radius: 16px;
-      padding: 18px;
+      padding: 12px 18px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .play-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      direction: ltr;
+    }
+
+    .top-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #e2e8f0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: bold;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #dbeafe;
+      line-height: 1.7;
       margin-bottom: 16px;
     }
 
-    .box-title {
-      font-size: 17px;
-      font-weight: bold;
-      margin-bottom: 12px;
-      color: #f1f5f9;
-    }
-
-    .fw-bar {
+    .meta-line {
       display: flex;
       gap: 10px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #cbd5e1;
     }
 
-    select {
-      flex: 1;
-      background: #060d1b;
-      color: #ffffff;
-      border: 1px solid #334155;
+    .meta-chip {
+      background: rgba(6, 15, 34, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 16px;
-      font-weight: bold;
-      direction: ltr;
-      text-align: left;
+      padding: 8px 12px;
     }
 
-    .btn {
+    .action-card {
+      background: rgba(9, 20, 44, 0.88);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .emblem {
+      width: 84px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ef4444 0 33%, #f8fafc 33% 66%, #16a34a 66% 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-start {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 16px;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 18px;
       font-weight: bold;
+      background: #ffffff;
+      color: #09152b;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .btn:active {
+    .btn-start:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-start:active {
       transform: scale(0.99);
     }
 
-    .btn-check {
-      width: auto;
+    .fw-tag {
+      font-size: 13px;
+      color: #93c5fd;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .panel {
+      background: rgba(8, 17, 36, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    select, .btn-small {
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      border: 1px solid #334155;
+    }
+
+    select {
+      background: #050c1a;
+      color: #ffffff;
+      direction: ltr;
+      min-width: 140px;
+    }
+
+    .btn-small {
       background: #1e293b;
       color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 12px 20px;
+      cursor: pointer;
     }
 
-    .btn-main {
-      background: #e2e8f0;
-      color: #0f172a;
-      margin-bottom: 12px;
+    .btn-small:hover {
+      background: #334155;
     }
 
-    .btn-main:hover {
-      background: #ffffff;
-    }
-
-    .btn-copy {
-      background: rgba(30, 41, 59, 0.9);
-      color: #f1f5f9;
-      border: 1px solid #475569;
-      margin-bottom: 12px;
-    }
-
-    .btn-wa {
-      background: #34d399;
-      color: #052e16;
-    }
-
-    .btn-wa:hover {
-      background: #6ee7b7;
-    }
-
-    .note {
+    .status-box {
       font-size: 14px;
       line-height: 1.75;
-      color: #cbd5e1;
-      margin-bottom: 14px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
     }
 
     .ok {
       color: #6ee7b7;
-      font-weight: bold;
-    }
-
-    .warn {
-      color: #fcd34d;
       font-weight: bold;
     }
 
@@ -203,8 +233,8 @@
       font-weight: bold;
     }
 
-    .console {
-      background: #040811;
+    .log {
+      background: #040914;
       border: 1px solid #1e293b;
       border-radius: 12px;
       padding: 12px;
@@ -213,14 +243,41 @@
       color: #93c5fd;
       direction: ltr;
       text-align: left;
-      max-height: 150px;
+      max-height: 135px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
 
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-contact {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
+
+    .btn-wa {
+      background: #34d399;
+      color: #052e16;
+    }
+
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
@@ -239,68 +296,84 @@
       opacity: 1;
     }
 
-    @media (max-width: 600px) {
-      .meta-grid {
+    @media (max-width: 780px) {
+      .hero {
         grid-template-columns: 1fr;
       }
-      .title {
-        font-size: 25px;
+      .hero-title {
+        font-size: 30px;
+      }
+      .bottom-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <div class="top-tag">
-      <span>PS4 &amp; PS5 • GOLDHEN</span>
-    </div>
-
-    <div class="title">نڤیسینگەها هەڤال</div>
-    <div class="subtitle">زاخو - بازاری گەفن ل قەیسەری • ڕۆژانە ١٠:٠٠ سپێدێ هەتا ١:٠٠ شەڤ</div>
-
-    <div class="meta-grid">
-      <div class="meta-card">
-        <div class="meta-label">خزمەتگۆزاری:</div>
-        <div class="meta-text">یاری و چالاککرنا سیستەمی</div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-mini">
+        <div class="play-dot">▶</div>
+        <span>نڤیسینگەها هەڤال</span>
       </div>
-      <div class="meta-card">
-        <div class="meta-label">ژمارەیا پەیوەندیێ:</div>
-        <div class="meta-phone">07504094862</div>
+      <div class="top-badges">
+        <span class="pill">PS4 &amp; PS5</span>
+        <span class="pill">GoldHEN</span>
+        <span class="pill">07504094862</span>
       </div>
-    </div>
+    </header>
 
-    <div class="box">
-      <div class="box-title">پشکنینا فێرژنا سیستەمی و فایلی Payload</div>
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">نڤیسینگەها هەڤال</h1>
+        <p class="hero-sub">
+          خزمەتگۆزاریا یاری و چالاککرنا سیستەمی ب شێوازەکێ ڕێک و پێک و خێرا بۆ بەکارهێنەرێن PS4 و PS5.
+        </p>
+        <div class="meta-line">
+          <div class="meta-chip">زاخو - بازاری گەفن ل قەیسەری</div>
+          <div class="meta-chip">ڕۆژانە ١٠:٠٠ سپێدێ هەتا ١:٠٠ شەڤ</div>
+          <div class="meta-chip" dir="ltr">07504094862</div>
+        </div>
+      </div>
 
-      <div class="fw-bar">
-        <select id="fw" aria-label="هەڵبژارتنا فێرژنا سیستەمی">
+      <div class="action-card">
+        <div class="emblem" aria-hidden="true"></div>
+        <button type="button" class="btn-start" id="startBtn">Click to start</button>
+        <div class="fw-tag" id="fwBadge">PS4 FW: 13.52 • GoldHEN</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-top">
+        <div class="panel-title">پشکنینا فێرژنا سیستەمی و فایلی goldhen.bin</div>
+      </div>
+
+      <div class="controls">
+        <select id="fwSelect" aria-label="هەڵبژارتنا فێرژنا سیستەمی">
           <option value="13.52" selected>13.52</option>
           <option value="13.50">13.50</option>
           <option value="13.02">13.02</option>
           <option value="12.52">12.52</option>
           <option value="11.00">11.00</option>
         </select>
-        <button type="button" class="btn btn-check" id="btnCheck">پشکنین</button>
+        <button type="button" class="btn-small" id="checkBtn">پشکنینا فایلی</button>
       </div>
 
-      <p class="note" id="statusMsg">
+      <p class="status-box" id="statusBox">
         ل هیڤیا پشکنینا فایلی (<strong>goldhen.bin</strong>) یە...
       </p>
 
-      <button type="button" class="btn btn-main" id="btnRun">
-        پشکنین و ئامادەکرنا GoldHEN
+      <div class="log" id="logBox">[Ready] Waiting for check...</div>
+    </section>
+
+    <div class="bottom-actions">
+      <button type="button" class="btn-contact btn-copy" id="copyBtn">
+        کۆپیکرنا ژمارەیا مۆبایلی
       </button>
-
-      <div class="console" id="log">[Init] Ready.</div>
+      <button type="button" class="btn-contact btn-wa" id="waBtn">
+        پەیوەندی ب واتسئاپی
+      </button>
     </div>
-
-    <button type="button" class="btn btn-copy" id="btnCopy">
-      کۆپیکرنا ژمارەیا مۆبایلی
-    </button>
-
-    <button type="button" class="btn btn-wa" id="btnWa">
-      پەیوەندی ب واتسئاپی
-    </button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -309,32 +382,37 @@
     const PHONE = "07504094862";
     const PAYLOAD_FILE = "./goldhen.bin";
 
-    const fwEl = document.getElementById("fw");
-    const btnCheck = document.getElementById("btnCheck");
-    const btnRun = document.getElementById("btnRun");
-    const btnCopy = document.getElementById("btnCopy");
-    const btnWa = document.getElementById("btnWa");
-    const statusMsg = document.getElementById("statusMsg");
-    const logEl = document.getElementById("log");
+    const fwSelect = document.getElementById("fwSelect");
+    const fwBadge = document.getElementById("fwBadge");
+    const startBtn = document.getElementById("startBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const waBtn = document.getElementById("waBtn");
+    const statusBox = document.getElementById("statusBox");
+    const logBox = document.getElementById("logBox");
     const toastEl = document.getElementById("toast");
 
-    function toast(text) {
-      toastEl.textContent = text;
+    function showToast(msg) {
+      toastEl.textContent = msg;
       toastEl.classList.add("show");
       setTimeout(() => toastEl.classList.remove("show"), 2300);
     }
 
-    function log(msg) {
-      const t = new Date().toLocaleTimeString("en-GB", { hour12: false });
-      logEl.textContent += `\n[${t}] ${msg}`;
-      logEl.scrollTop = logEl.scrollHeight;
+    function logMsg(text) {
+      const time = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      logBox.textContent += `\n[${time}] ${text}`;
+      logBox.scrollTop = logBox.scrollHeight;
     }
 
-    async function readPayload() {
-      log(`Loading ${PAYLOAD_FILE} ...`);
+    function updateBadge() {
+      fwBadge.textContent = `PS4 FW: ${fwSelect.value} • GoldHEN`;
+    }
+
+    async function fetchPayload() {
+      logMsg(`Checking ${PAYLOAD_FILE}...`);
       const res = await fetch(`${PAYLOAD_FILE}?v=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) {
-        throw new Error(`File not found (HTTP ${res.status})`);
+        throw new Error(`HTTP ${res.status} - goldhen.bin not found`);
       }
       const buf = await res.arrayBuffer();
       if (!buf.byteLength) {
@@ -347,34 +425,63 @@
       };
     }
 
-    async function inspectPayload(showToastOnOk = false) {
-      const fw = fwEl.value;
+    async function runPayloadCheck(showNotify = false) {
+      updateBadge();
+      const fw = fwSelect.value;
       try {
-        const data = await readPayload();
-        statusMsg.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${data.kb} KB) هاتە دۆزین بۆ فێرژنا (${fw}).</span> بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
-        log(`OK: goldhen.bin loaded (${data.bytes} bytes / ${data.kb} KB) for FW ${fw}`);
-        if (showToastOnOk) toast(`فایل هاتە دۆزین (${data.kb} KB)`);
-        return data;
-      } catch (e) {
-        statusMsg.innerHTML = `<span class="err">فایلی (goldhen.bin) نەهاتە دۆزین!</span> دڤێت فایلی goldhen.bin د ڕێپۆزیتۆریا GitHub دا ل تەنشت index.html هەبیت.`;
-        log(`ERR: ${e.message}`);
-        if (showToastOnOk) toast("فایلی goldhen.bin نەهاتە دۆزین");
+        const file = await fetchPayload();
+        statusBox.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${file.kb} KB) هاتە دۆزین بۆ فێرژنا (${fw}).</span> بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
+        logMsg(`Loaded goldhen.bin (${file.kb} KB) for FW ${fw}`);
+        if (showNotify) showToast(`فایل هاتە دۆزین (${file.kb} KB)`);
+        return file;
+      } catch (err) {
+        statusBox.innerHTML = `<span class="err">فایلی (goldhen.bin) نەهاتە دۆزین!</span> دڤێت فایلی goldhen.bin د ڕێپۆزیتۆریا GitHub دا ل تەنشت index.html هەبیت.`;
+        logMsg(`Error: ${err.message}`);
+        if (showNotify) showToast("فایلی goldhen.bin نەهاتە دۆزین");
         return null;
       }
     }
 
-    btnCheck.addEventListener("click", () => inspectPayload(true));
+    fwSelect.addEventListener("change", updateBadge);
+    checkBtn.addEventListener("click", () => runPayloadCheck(true));
 
-    btnRun.addEventListener("click", async () => {
-      const fw = fwEl.value;
-      const data = await inspectPayload(false);
-      if (!data) {
-        toast("فایلی goldhen.bin ئامادە نینە");
+    startBtn.addEventListener("click", async () => {
+      const fw = fwSelect.value;
+      const file = await runPayloadCheck(false);
+      if (!file) {
+        showToast("فایلی goldhen.bin نەهاتە دۆزین");
         return;
       }
-      log(`Payload ready (${data.kb} KB) for FW ${fw}. No browser exploit module attached in HTML.`);
-      statusMsg.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${data.kb} KB) هاتە ئامادەکرن بۆ فێرژنا (${fw}).</span> <span class="warn">تێبینی:</span> ژبەر کو کۆدێ exploit یێ گونجای د ڤێ پەڕەی دا نینە، بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
-      toast("فایلی goldhen.bin هاتە خویندن");
+      logMsg(`Start triggered for FW ${fw} with ${file.kb} KB payload.`);
+      statusBox.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${file.kb} KB) هاتە خویندن بۆ فێرژنا (${fw}).</span> بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
+      showToast("پشکنین ب دوماهی هات");
     });
 
-    btnCopy.addEventListener("click", async () => {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(PHONE);
+        } else {
+          const inp = document.createElement("input");
+          inp.value = PHONE;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand("copy");
+          document.body.removeChild(inp);
+        }
+        showToast(`ژمارە هاتە کۆپیکرن: ${PHONE}`);
+      } catch (_) {
+        showToast(`ژمارە: ${PHONE}`);
+      }
+    });
+
+    waBtn.addEventListener("click", () => {
+      const fw = fwSelect.value;
+      const msg = encodeURIComponent(`سڵاو نڤیسینگەها هەڤال، ئەز دەربارەی چالاککرنا GoldHEN ل سەر فێرژنا ${fw} پەیوەندیێ دکەم.`);
+      window.open(`https://wa.me/964${PHONE.slice(1)}?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
+
+    runPayloadCheck(false);
+  </script>
+</body>
+</html>
