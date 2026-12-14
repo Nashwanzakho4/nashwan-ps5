@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نڤیسینگەها هەڤال — PS4 &amp; PS5 • GOLDHEN</title>
+  <title>نڤیسینگەها هەڤال</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,46 +14,47 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1b3b6f 0%, #0b1528 70%, #060c18 100%);
-      color: #f2f6fc;
+      background: linear-gradient(160deg, #0b1933 0%, #091224 55%, #050a14 100%);
+      color: #f8fafc;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 780px;
-      background: rgba(16, 28, 50, 0.92);
-      border: 1px solid rgba(130, 180, 255, 0.25);
-      border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
-    .badge-wrap {
+    .panel {
+      width: 100%;
+      max-width: 740px;
+      background: rgba(15, 27, 51, 0.94);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .top-tag {
       display: flex;
       justify-content: center;
       margin-bottom: 12px;
     }
 
-    .badge {
-      background: #1d4ed8;
-      color: #ffffff;
+    .top-tag span {
+      background: #1e40af;
+      color: #eff6ff;
       font-size: 13px;
       font-weight: bold;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       letter-spacing: 0.6px;
       direction: ltr;
     }
 
-    h1 {
+    .title {
       text-align: center;
-      font-size: 28px;
-      margin-bottom: 8px;
+      font-size: 30px;
+      font-weight: bold;
       color: #ffffff;
+      margin-bottom: 8px;
     }
 
     .subtitle {
@@ -61,69 +62,74 @@
       font-size: 14px;
       color: #cbd5e1;
       margin-bottom: 20px;
-      line-height: 1.6;
     }
 
-    .info-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .info-label {
+    .meta-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .meta-label {
+      font-size: 12px;
       color: #94a3b8;
-      font-size: 13px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .info-value {
-      color: #ffffff;
-      font-size: 16px;
+    .meta-text {
+      font-size: 15px;
       font-weight: bold;
+      color: #ffffff;
+    }
+
+    .meta-phone {
+      font-size: 17px;
+      font-weight: bold;
+      color: #93c5fd;
       direction: ltr;
       text-align: left;
     }
 
-    .section-box {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 16px;
+    .box {
+      background: rgba(9, 17, 34, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 16px;
     }
 
-    .section-title {
+    .box-title {
       font-size: 17px;
       font-weight: bold;
       margin-bottom: 12px;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
 
-    .fw-row {
+    .fw-bar {
       display: flex;
       gap: 10px;
-      align-items: center;
       margin-bottom: 12px;
     }
 
-    select, input[type="text"] {
-      background: #091120;
+    select {
+      flex: 1;
+      background: #060d1b;
       color: #ffffff;
       border: 1px solid #334155;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 16px;
       font-weight: bold;
       direction: ltr;
       text-align: left;
-      flex: 1;
     }
 
     .btn {
@@ -131,279 +137,244 @@
       border: none;
       border-radius: 12px;
       padding: 14px 18px;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-      margin-bottom: 12px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn:active {
       transform: scale(0.99);
     }
 
-    .btn-secondary {
+    .btn-check {
+      width: auto;
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid #475569;
-      width: auto;
-      margin-bottom: 0;
-      padding: 12px 18px;
+      padding: 12px 20px;
     }
 
-    .btn-primary {
+    .btn-main {
       background: #e2e8f0;
       color: #0f172a;
+      margin-bottom: 12px;
     }
 
-    .btn-primary:hover {
+    .btn-main:hover {
       background: #ffffff;
     }
 
     .btn-copy {
-      background: rgba(51, 65, 85, 0.85);
-      color: #f8fafc;
-      border: 1px solid #64748b;
-    }
-
-    .btn-whatsapp {
-      background: #6ee7b7;
-      color: #06281e;
-      margin-bottom: 0;
-    }
-
-    .btn-whatsapp:hover {
-      background: #86efac;
-    }
-
-    .status-note {
-      font-size: 14px;
-      line-height: 1.7;
-      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.9);
+      color: #f1f5f9;
+      border: 1px solid #475569;
       margin-bottom: 12px;
     }
 
-    .status-ok {
+    .btn-wa {
+      background: #34d399;
+      color: #052e16;
+    }
+
+    .btn-wa:hover {
+      background: #6ee7b7;
+    }
+
+    .note {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .ok {
       color: #6ee7b7;
       font-weight: bold;
     }
 
-    .status-err {
+    .warn {
+      color: #fcd34d;
+      font-weight: bold;
+    }
+
+    .err {
       color: #fca5a5;
       font-weight: bold;
     }
 
-    .log-box {
-      background: #060b14;
+    .console {
+      background: #040811;
       border: 1px solid #1e293b;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
       font-size: 13px;
       line-height: 1.65;
       color: #93c5fd;
       direction: ltr;
       text-align: left;
-      max-height: 170px;
+      max-height: 150px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
       color: #ffffff;
-      border: 1px solid #38bdf8;
+      border: 1px solid #60a5fa;
       padding: 10px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 14px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 99;
+      z-index: 100;
     }
 
     .toast.show {
       opacity: 1;
     }
+
+    @media (max-width: 600px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .title {
+        font-size: 25px;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge-wrap">
-      <div class="badge">PS4 &amp; PS5 • GOLDHEN</div>
+  <div class="panel">
+    <div class="top-tag">
+      <span>PS4 &amp; PS5 • GOLDHEN</span>
     </div>
 
-    <h1>نڤیسینگەها هەڤال</h1>
-    <p class="subtitle">
-      زاخو - بازاری گەفن ل قەیسەری • ڕۆژانە ١٠:٠٠ سپێدێ هەتا ١:٠٠ شەڤ
-    </p>
+    <div class="title">نڤیسینگەها هەڤال</div>
+    <div class="subtitle">زاخو - بازاری گەفن ل قەیسەری • ڕۆژانە ١٠:٠٠ سپێدێ هەتا ١:٠٠ شەڤ</div>
 
-    <div class="info-box">
-      <div>
-        <div class="info-label">خزمەتگۆزاری:</div>
-        <div style="font-weight: bold; font-size: 16px;">یاری و چالاککرنا سیستەمی</div>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">خزمەتگۆزاری:</div>
+        <div class="meta-text">یاری و چالاککرنا سیستەمی</div>
       </div>
-      <div>
-        <div class="info-label">ژمارەیا پەیوەندیێ:</div>
-        <div class="info-value" id="phoneDisplay">07504094862</div>
+      <div class="meta-card">
+        <div class="meta-label">ژمارەیا پەیوەندیێ:</div>
+        <div class="meta-phone">07504094862</div>
       </div>
     </div>
 
-    <section class="section-box">
-      <div class="section-title">پشکنینا فێرژنا سیستەمی و فایلی Payload</div>
+    <div class="box">
+      <div class="box-title">پشکنینا فێرژنا سیستەمی و فایلی Payload</div>
 
-      <div class="fw-row">
-        <select id="fwSelect" aria-label="هەڵبژارتنا فێرژنا سیستەمی">
+      <div class="fw-bar">
+        <select id="fw" aria-label="هەڵبژارتنا فێرژنا سیستەمی">
           <option value="13.52" selected>13.52</option>
           <option value="13.50">13.50</option>
           <option value="13.02">13.02</option>
           <option value="12.52">12.52</option>
           <option value="11.00">11.00</option>
         </select>
-        <button type="button" class="btn btn-secondary" id="checkBtn">پشکنین</button>
+        <button type="button" class="btn btn-check" id="btnCheck">پشکنین</button>
       </div>
 
-      <p class="status-note" id="payloadStatus">
-        پشکنینێ بۆ هەبوونا فایلی (<code>./goldhen.bin</code>) بکە دا قەبارەیا ڕاستەقینە و ئامادەبوونا payload دیار ببیت.
+      <p class="note" id="statusMsg">
+        ل هیڤیا پشکنینا فایلی (<strong>goldhen.bin</strong>) یە...
       </p>
 
-      <button type="button" class="btn btn-primary" id="runGoldHenBtn">
+      <button type="button" class="btn btn-main" id="btnRun">
         پشکنین و ئامادەکرنا GoldHEN
       </button>
 
-      <div class="log-box" id="logBox">[Ready] Waiting for check or GoldHEN action...</div>
-    </section>
+      <div class="console" id="log">[Init] Ready.</div>
+    </div>
 
-    <button type="button" class="btn btn-copy" id="copyPhoneBtn">
+    <button type="button" class="btn btn-copy" id="btnCopy">
       کۆپیکرنا ژمارەیا مۆبایلی
     </button>
 
-    <button type="button" class="btn btn-whatsapp" id="whatsappBtn">
+    <button type="button" class="btn btn-wa" id="btnWa">
       پەیوەندی ب واتسئاپی
     </button>
-  </main>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const PHONE_NUMBER = "07504094862";
-    const PAYLOAD_PATH = "./goldhen.bin";
+    const PHONE = "07504094862";
+    const PAYLOAD_FILE = "./goldhen.bin";
 
-    const fwSelect = document.getElementById("fwSelect");
-    const checkBtn = document.getElementById("checkBtn");
-    const runGoldHenBtn = document.getElementById("runGoldHenBtn");
-    const payloadStatus = document.getElementById("payloadStatus");
-    const logBox = document.getElementById("logBox");
-    const copyPhoneBtn = document.getElementById("copyPhoneBtn");
-    const whatsappBtn = document.getElementById("whatsappBtn");
-    const toast = document.getElementById("toast");
+    const fwEl = document.getElementById("fw");
+    const btnCheck = document.getElementById("btnCheck");
+    const btnRun = document.getElementById("btnRun");
+    const btnCopy = document.getElementById("btnCopy");
+    const btnWa = document.getElementById("btnWa");
+    const statusMsg = document.getElementById("statusMsg");
+    const logEl = document.getElementById("log");
+    const toastEl = document.getElementById("toast");
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
+    function toast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2300);
     }
 
-    function appendLog(line) {
-      const now = new Date().toLocaleTimeString("en-GB", { hour12: false });
-      logBox.textContent += `\n[${now}] ${line}`;
-      logBox.scrollTop = logBox.scrollHeight;
+    function log(msg) {
+      const t = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      logEl.textContent += `\n[${t}] ${msg}`;
+      logEl.scrollTop = logEl.scrollHeight;
     }
 
-    function detectConsoleInfo() {
-      const ua = navigator.userAgent || "Unknown";
-      const isPS4 = /PlayStation 4/i.test(ua);
-      const isPS5 = /PlayStation 5/i.test(ua);
-      return { ua, isPS4, isPS5 };
-    }
-
-    async function fetchRealPayload() {
-      appendLog(`Fetching real binary: ${PAYLOAD_PATH}`);
-      const response = await fetch(`${PAYLOAD_PATH}?t=${Date.now()}`, {
-        cache: "no-store"
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} — ./goldhen.bin not found in repository`);
+    async function readPayload() {
+      log(`Loading ${PAYLOAD_FILE} ...`);
+      const res = await fetch(`${PAYLOAD_FILE}?v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`File not found (HTTP ${res.status})`);
       }
-
-      const buffer = await response.arrayBuffer();
-      if (!buffer || buffer.byteLength === 0) {
-        throw new Error("./goldhen.bin is empty (0 bytes)");
+      const buf = await res.arrayBuffer();
+      if (!buf.byteLength) {
+        throw new Error("goldhen.bin is 0 bytes");
       }
-
-      const sizeKB = (buffer.byteLength / 1024).toFixed(1);
-      return { buffer, byteLength: buffer.byteLength, sizeKB };
+      return {
+        bytes: buf.byteLength,
+        kb: (buf.byteLength / 1024).toFixed(1),
+        buffer: buf
+      };
     }
 
-    async function checkFirmwareAndPayload() {
-      const fw = fwSelect.value;
-      const info = detectConsoleInfo();
-      appendLog(`Checking FW ${fw} | PS4=${info.isPS4} | PS5=${info.isPS5}`);
-
+    async function inspectPayload(showToastOnOk = false) {
+      const fw = fwEl.value;
       try {
-        const payload = await fetchRealPayload();
-        payloadStatus.innerHTML = `<span class="status-ok">فایلی (./goldhen.bin) ب قەبارەیی (${payload.sizeKB} KB) هاتە دۆزین بۆ فێرژنا (${fw}).</span> بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
-        appendLog(`Payload found: ${payload.byteLength} bytes (${payload.sizeKB} KB) for FW ${fw}`);
-        return payload;
-      } catch (err) {
-        payloadStatus.innerHTML = `<span class="status-err">فایلی (./goldhen.bin) د ڕێپۆزیتۆریێ دا نەهاتە دۆزین!</span> دڤێت فایلی ڕاستەقینە یێ GoldHEN ل تەنشت index.html دانی یان پەیوەندیێ ب نڤیسینگەها هەڤال بکەی.`;
-        appendLog(`ERROR: ${err.message}`);
+        const data = await readPayload();
+        statusMsg.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${data.kb} KB) هاتە دۆزین بۆ فێرژنا (${fw}).</span> بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
+        log(`OK: goldhen.bin loaded (${data.bytes} bytes / ${data.kb} KB) for FW ${fw}`);
+        if (showToastOnOk) toast(`فایل هاتە دۆزین (${data.kb} KB)`);
+        return data;
+      } catch (e) {
+        statusMsg.innerHTML = `<span class="err">فایلی (goldhen.bin) نەهاتە دۆزین!</span> دڤێت فایلی goldhen.bin د ڕێپۆزیتۆریا GitHub دا ل تەنشت index.html هەبیت.`;
+        log(`ERR: ${e.message}`);
+        if (showToastOnOk) toast("فایلی goldhen.bin نەهاتە دۆزین");
         return null;
       }
     }
 
-    /**
-     * ل ڤێرێ دشێی کۆدێ exploit یێ گونجای ب فێرژنێ (وەک 13.52) ب payloadBuffer ڤە ببەستییە.
-     * هەتا کۆدێ exploit یێ ڕاستەقینە نەهێتە دانان، ئامیر بتنێ فایلی دخوینیت و ئاگەهداریێ ددەت.
-     */
-    async function triggerExploitAndSendPayload(fw, payload) {
-      appendLog(`Preparing payload (${payload.byteLength} bytes) for firmware ${fw}...`);
-      appendLog("No kernel/webkit exploit module is attached in this HTML yet.");
-      payloadStatus.innerHTML = `<span class="status-ok">فایلی (./goldhen.bin) ب قەبارەیی (${payload.sizeKB} KB) هاتە خویندن.</span> لێ بۆ جێبەجێکرنا ڕاستەقینە ل سەر فێرژنا (${fw}) پێدڤی ب کۆدێ exploit یێ گونجای هەیە؛ بۆ چالاککرنێ ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
-    }
+    btnCheck.addEventListener("click", () => inspectPayload(true));
 
-    checkBtn.addEventListener("click", checkFirmwareAndPayload);
-
-    runGoldHenBtn.addEventListener("click", async () => {
-      const fw = fwSelect.value;
-      const payload = await checkFirmwareAndPayload();
-      if (!payload) {
-        showToast("فایلی ./goldhen.bin نەهاتە دۆزین");
+    btnRun.addEventListener("click", async () => {
+      const fw = fwEl.value;
+      const data = await inspectPayload(false);
+      if (!data) {
+        toast("فایلی goldhen.bin ئامادە نینە");
         return;
       }
-      await triggerExploitAndSendPayload(fw, payload);
+      log(`Payload ready (${data.kb} KB) for FW ${fw}. No browser exploit module attached in HTML.`);
+      statusMsg.innerHTML = `<span class="ok">فایلی (goldhen.bin) ب قەبارەیی (${data.kb} KB) هاتە ئامادەکرن بۆ فێرژنا (${fw}).</span> <span class="warn">تێبینی:</span> ژبەر کو کۆدێ exploit یێ گونجای د ڤێ پەڕەی دا نینە، بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.`;
+      toast("فایلی goldhen.bin هاتە خویندن");
     });
 
-    copyPhoneBtn.addEventListener("click", async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(PHONE_NUMBER);
-        } else {
-          const temp = document.createElement("input");
-          temp.value = PHONE_NUMBER;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-        }
-        showToast(`ژمارە هاتە کۆپیکرن: ${PHONE_NUMBER}`);
-      } catch (_) {
-        showToast(`ژمارە: ${PHONE_NUMBER}`);
-      }
-    });
-
-    whatsappBtn.addEventListener("click", () => {
-      const fw = fwSelect.value;
-      const text = encodeURIComponent(`سڵاو نڤیسینگەها هەڤال، ئەز دەربارەی چالاککرنا GoldHEN ل سەر فێرژنا ${fw} پەیوەندیێ دکەم.`);
-      window.open(`https://wa.me/964${PHONE_NUMBER.slice(1)}?text=${text}`, "_blank", "noopener,noreferrer");
-    });
-
-    // پشکنینا دەستپێکێ دەمێ پەڕە دهێتە ڤەکرن
-    checkFirmwareAndPayload();
-  </script>
-</body>
-</html>
+    btnCopy.addEventListener("click", async () => {
