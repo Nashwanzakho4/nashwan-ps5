@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نڤیسینگەها هەڤال - PS4 & PS5</title>
+    <title>نڤیسینگەها هەڤال - PS4 &amp; PS5</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -26,7 +26,7 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12), transparent 35%),
                 radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.12), transparent 35%);
             color: var(--text-main);
@@ -45,18 +45,6 @@
             border-radius: 24px;
             padding: 32px 24px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
         }
 
         .header {
@@ -65,311 +53,200 @@
         }
 
         .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(16, 185, 129, 0.12);
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
             color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.85rem;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
             font-weight: 700;
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            margin-bottom: 14px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--primary);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
+            margin-bottom: 10px;
         }
 
         h1 {
-            font-size: 1.8rem;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -0.5px;
             margin-bottom: 6px;
         }
 
         .subtitle {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 13px;
         }
 
-        .phone-box {
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .checker-box {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .phone-number {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--primary);
-            direction: ltr;
-            letter-spacing: 1px;
-        }
-
-        .copy-btn {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-            border: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .copy-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .info-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .info-card {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .info-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .info-value {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
-        .info-value.highlight {
-            color: var(--primary);
-        }
-
-        .checker-box {
-            background: rgba(59, 130, 246, 0.06);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .checker-title {
-            font-size: 0.9rem;
+            font-size: 14px;
             font-weight: 700;
             margin-bottom: 10px;
-            color: #93c5fd;
         }
 
-        .checker-input-group {
+        .input-row {
             display: flex;
             gap: 8px;
         }
 
-        .checker-input-group input {
+        input[type="text"] {
             flex: 1;
             background: var(--bg-dark);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 10px 14px;
+            padding: 10px 12px;
             color: var(--text-main);
-            font-size: 0.95rem;
+            font-size: 14px;
             outline: none;
-            direction: ltr;
-            text-align: right;
         }
 
-        .checker-input-group input:focus {
-            border-color: var(--accent);
-        }
-
-        .checker-input-group button {
+        .btn-check {
             background: var(--accent);
-            color: white;
+            color: #ffffff;
             border: none;
             border-radius: 10px;
-            padding: 0 18px;
+            padding: 10px 14px;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .checker-input-group button:hover {
-            opacity: 0.9;
         }
 
         #checkResult {
             margin-top: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 13px;
+            line-height: 1.7;
             display: none;
         }
 
         .actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .btn {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            padding: 14px;
-            border-radius: 14px;
-            text-decoration: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-primary, .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
             font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            border: none;
         }
 
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-whatsapp {
+        .btn-primary {
             background: var(--primary);
             color: #042f2e;
-            box-shadow: 0 10px 20px -5px var(--primary-glow);
+            box-shadow: 0 10px 25px -5px var(--primary-glow);
         }
 
-        .btn-call {
-            background: rgba(255, 255, 255, 0.08);
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-main);
             border: 1px solid var(--border);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 24px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.8rem;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
         <div class="header">
-            <div class="badge">
-                <span class="dot"></span>
-                <span>شێوازێ ئۆنلاین (ONLINE)</span>
-            </div>
+            <div class="badge">PS4 &amp; PS5 • GOLDHEN</div>
             <h1>نڤیسینگەها هەڤال</h1>
-            <p class="subtitle">خزمەتگوزاریێن PS4 و PS5 ب باشترین شێواز</p>
+            <div class="subtitle">زاخو - بازارێ گەڤن ل قەیسەری • ڕۆژانە ١٠:٠٠ سپێدێ هەتا ١:٠٠ شەڤ</div>
         </div>
 
-        <div class="phone-box">
-            <span class="phone-number" id="phoneText">07504094862</span>
-            <button class="copy-btn" onclick="copyPhone()">کۆپی بکە</button>
-        </div>
-
-        <div class="info-grid">
-            <div class="info-card">
-                <span class="info-label">ئامیرێن بەردەست</span>
-                <span class="info-value">PS4 & PS5</span>
+        <div class="info-box">
+            <div class="info-row">
+                <span class="muted">ژمارەیا پەیوەندیێ:</span>
+                <strong id="phoneText">07504094862</strong>
             </div>
-            <div class="info-card">
-                <span class="info-label">ڤێرژنێن پشتەڤانیکری</span>
-                <span class="info-value highlight" dir="ltr">5.05 - 14.20</span>
-            </div>
-            <div class="info-card">
-                <span class="info-label">شێوازێ کارکرنێ</span>
-                <span class="info-value highlight">شێوازێ براوزەرێ ئاسایی</span>
+            <div class="info-row">
+                <span class="muted">خزمەتگوزاری:</span>
+                <span>یاری و چالاککرنا سیستەمی</span>
             </div>
         </div>
 
         <div class="checker-box">
-            <div class="checker-title">پشکنینا ڤێرژنێ ئامیرێ خۆ بکە (Firmware):</div>
-            <div class="checker-input-group">
-                <input type="number" step="0.01" id="fwInput" placeholder="بۆ نموونە: 9.00 یان 11.00">
-                <button onclick="checkFirmware()">پشکنین</button>
+            <div class="checker-title">پشکنینا ڤێرژنا سیستەمی و فایلێ Payload</div>
+            <div class="input-row">
+                <input type="text" id="fwInput" placeholder="ڤێرژنا PS4 بنڤیسە (نموونە: 13.52)">
+                <button type="button" class="btn-check" onclick="checkFirmware()">پشکنین</button>
             </div>
             <div id="checkResult"></div>
         </div>
 
         <div class="actions">
-            <a href="https://wa.me/9647504094862" target="_blank" class="btn btn-whatsapp">
-                واتسئاپ
-            </a>
-            <a href="tel:07504094862" class="btn btn-call">
-                پەیوەندی
-            </a>
-        </div>
-
-        <div class="footer">
-            نڤیسینگەها هەڤال • هەمی ماف پاراستینە © 2026
+            <button type="button" class="btn-secondary" id="copyBtn" onclick="copyPhone()">کۆپیکرنا ژمارەیا مۆبایلێ</button>
+            <a class="btn-primary" href="https://wa.me/9647504094862" target="_blank" rel="noopener">پەیوەندی ب واتسئاپێ</a>
         </div>
     </div>
 
     <script>
         function copyPhone() {
             var phoneEl = document.getElementById('phoneText');
-            var phone = phoneEl ? phoneEl.innerText : '';
+            var btn = document.getElementById('copyBtn');
+            var phone = phoneEl ? phoneEl.innerText : '07504094862';
+
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(phone);
-            }
-            var btn = document.querySelector('.copy-btn');
-            if (btn) {
-                btn.innerText = 'هاتە کۆپیکرن ✓';
-                btn.style.background = '#10b981';
-                btn.style.color = '#042f2e';
-                setTimeout(function () {
-                    btn.innerText = 'کۆپی بکە';
-                    btn.style.background = 'rgba(255, 255, 255, 0.08)';
-                    btn.style.color = '#f8fafc';
-                }, 2000);
+                navigator.clipboard.writeText(phone).then(function () {
+                    if (btn) {
+                        btn.innerText = 'هاتە کۆپیکرن ✓';
+                        setTimeout(function () {
+                            btn.innerText = 'کۆپیکرنا ژمارەیا مۆبایلێ';
+                        }, 2000);
+                    }
+                });
             }
         }
 
         function checkFirmware() {
-            var fwEl = document.getElementById('fwInput');
-            var val = parseFloat(fwEl ? fwEl.value : '');
+            var input = document.getElementById('fwInput');
             var res = document.getElementById('checkResult');
+            var raw = input && input.value ? input.value.replace(/^\s+|\s+$/g, '') : '';
+            var num = parseFloat(raw);
+
             if (!res) return;
             res.style.display = 'block';
 
-            if (isNaN(val)) {
+            if (!raw || isNaN(num)) {
                 res.style.color = '#f87171';
-                res.innerText = 'هیڤیە ژمارەکا دروست یا ڤێرژنی بنڤیسە!';
+                res.innerText = 'هیڤیە ژمارەیا ڤێرژنا سیستەمی ب دروستی بنڤیسە (وەک 13.52).';
                 return;
             }
 
-            if (val >= 5.05 && val <= 14.20) {
+            if (num >= 5.05 && num <= 14.20) {
                 res.style.color = '#10b981';
-                res.innerText = 'پیرۆزە! ڤێرژنێ (' + val.toFixed(2) + ') ل نڤیسینگەها هەڤال بەردەستە.';
+                res.innerText = 'ڤێرژنا (' + raw + ') د ناڤ مەودایێ پشکنینێ دایە. نۆکە دەست ب پشکنینا فایلێ دکەین...';
             } else {
                 res.style.color = '#fbbf24';
-                res.innerText = 'ببورە، ڤێرژنێ (' + val.toFixed(2) + ') د ناڤبەرا 5.05 هەتا 14.20 دا نینە. پەیوەندیێ ب مە بکە.';
+                res.innerText = 'ڤێرژنا (' + raw + ') پێدڤی ب پشکنینا تایبەتە ل نڤیسینگەهێ.';
             }
         }
 
@@ -377,16 +254,15 @@
             var box = document.querySelector('.checker-box');
             if (!box) return;
 
-            // ل ڤێرێ هەر فێرموێرەکێ ب فایلێ وی یێ گونجای د ناڤ رێپۆزیتۆریێ دا ببەستە
             var payloadMap = {
-                '9.00': './goldhen-900.bin',
-                '11.00': './goldhen-1100.bin',
-                '13.52': './goldhen-1352.bin'
+                '9.00': './goldhen.bin',
+                '11.00': './goldhen.bin',
+                '13.52': './goldhen.bin'
             };
 
             var btn = document.createElement('button');
             btn.type = 'button';
-            btn.innerText = 'چالاککرنا GoldHEN';
+            btn.innerText = 'پشکنین و ئامادەکرنا GoldHEN';
             btn.style.cssText = 'width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;cursor:pointer;';
 
             btn.onclick = function () {
@@ -408,9 +284,10 @@
 
                 xhr.onload = function () {
                     if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
+                        var kb = (xhr.response.byteLength / 1024).toFixed(1);
                         if (res) {
                             res.style.color = '#10b981';
-                            res.innerText = 'فایلێ (' + targetFile + ') هاتە دۆزین (' + xhr.response.byteLength + ' bytes) بۆ ڤێرژنێ (' + fw + ').';
+                            res.innerText = 'فایلێ (' + targetFile + ') هاتە دۆزین (' + kb + ' KB) بۆ ڤێرژنێ (' + fw + '). بۆ چالاککرنا فەرمی ل سەر ئامیرێ خۆ پەیوەندیێ ب نڤیسینگەها هەڤال بکە.';
                         }
                     } else {
                         if (res) {
@@ -423,7 +300,7 @@
                 xhr.onerror = function () {
                     if (res) {
                         res.style.color = '#f87171';
-                        res.innerText = 'فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ') نەهاتە دۆزین یان هەڵە چێبوو.';
+                        res.innerText = 'کێشە د خویندنا فایلێ (' + targetFile + ') دا چێبوو.';
                     }
                 };
 
