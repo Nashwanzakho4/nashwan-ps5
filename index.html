@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +7,9 @@
   <style>
     :root {
       --bg: #070b14;
-      --card: rgba(16, 26, 46, 0.94);
-      --card-2: rgba(21, 34, 59, 0.96);
-      --border: rgba(148, 163, 184, 0.24);
+      --card: #101a2e;
+      --card-2: #15223b;
+      --border: #2a3b5c;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --accent: #10b981;
@@ -22,16 +22,13 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      letter-spacing: normal !important;
-      word-spacing: normal !important;
+      letter-spacing: 0;
+      word-spacing: normal;
     }
 
     html, body {
-      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.16), transparent 40%),
-        linear-gradient(180deg, var(--bg) 0%, #050811 100%);
+      font-family: Tahoma, Arial, "DejaVu Sans", sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #050811 100%);
       color: var(--text);
       line-height: 1.75;
       min-height: 100vh;
@@ -45,10 +42,7 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(7, 11, 20, 0.94);
+      background: #070b14;
       border-bottom: 1px solid var(--border);
     }
 
@@ -75,7 +69,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: var(--accent);
       display: grid;
       place-items: center;
       font-size: 1rem;
@@ -84,7 +78,7 @@
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -99,7 +93,7 @@
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -133,14 +127,14 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      background: rgba(16, 185, 129, 0.16);
+      background: #0d2e26;
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid #1b5e4b;
     }
 
     .hero h1 {
       font-size: 1.5rem;
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 8px;
     }
 
@@ -177,9 +171,9 @@
     }
 
     .btn-wa {
-      background: rgba(22, 163, 74, 0.2);
+      background: #113522;
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.35);
+      border-color: #226943;
     }
 
     .btn-secondary {
@@ -232,9 +226,9 @@
     }
 
     .tag-korek {
-      background: rgba(245, 158, 11, 0.18);
+      background: #38280b;
       color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid #785516;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -242,7 +236,7 @@
     }
 
     .phone-box {
-      background: rgba(7, 11, 20, 0.8);
+      background: #070b14;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
@@ -279,9 +273,9 @@
       font-size: 0.78rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18);
+      background: #13284c;
       color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid #264d8f;
       font-weight: 700;
     }
 
@@ -324,8 +318,8 @@
     }
 
     .checker-result {
-      background: rgba(7, 11, 20, 0.85);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: #070b14;
+      border: 1px solid #1b5e4b;
       border-radius: 14px;
       padding: 14px;
     }
@@ -351,506 +345,4 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .fw-btn.active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-      color: #fff;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .model-code {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .status-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-    }
-
-    .warn-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .workflow-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .step-item {
-      background: rgba(7, 11, 20, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      min-width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #03150e;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .footer {
-      margin-top: 26px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #10b981;
-      color: #03150e;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">▶</div>
-        <div>
-          <div>نڤیسینگەها هەڤاڵ</div>
-          <div class="brand-sub">07504094862 • GoldHEN Hub</div>
-        </div>
-      </div>
-      <div class="lang-group">
-        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
-        <button class="lang-btn" onclick="setLang('ar', this)">عربي</button>
-        <button class="lang-btn active" onclick="setLang('ku', this)">کوردی</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="hero-top">
-        <span class="pill">ویبسایتێ تایبەت ب تاقی هەڤاڵ — نڤیسینگەها هەڤاڵ</span>
-        <span class="pill">PS4 &amp; PS5 • 5.05 - 14.20</span>
-      </div>
-      <h1>پۆرتاڵێ GoldHEN یێ بۆ هەمی مۆدێل و فێرموێرێن PS4 &amp; PS5</h1>
-      <p>
-        ناڤەندا تایبەت و پێشکەفتی یا PS4 و PS5 ب پشکنەرا فێرموێران (5.05 حەتا 14.20) • ب شەبەکە و بێ شەبەکە.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-call" href="tel:07504094862">تەلەفۆن بکە 07504094862</a>
-        <a class="btn btn-wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">نامە ل واتسئەپ بنێرە</a>
-        <a class="btn btn-secondary" href="#firmwares">پشکنینا فێرموێرێ (5.05 - 14.20)</a>
-      </div>
-
-      <div class="quick-grid">
-        <a class="quick-card" href="#models">
-          <strong>هەمی مۆدێل</strong>
-          <span>PS4 Fat/Slim/Pro &amp; PS5</span>
-        </a>
-        <a class="quick-card" href="#firmwares">
-          <strong>فێرموێرێن 5.05 - 14.20</strong>
-          <span>پشکەنەر و لیستەیا تەمام</span>
-        </a>
-        <a class="quick-card" href="#workflows">
-          <strong>بێ شەبەکە (Offline)</strong>
-          <span>USB, Cache &amp; Local</span>
-        </a>
-        <a class="quick-card" href="#workflows">
-          <strong>ب شەبەکە (Online)</strong>
-          <span>Host &amp; DNS Setup</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="launcher-box" id="launcher">
-      <div class="launcher-header">
-        <div>
-          <h3>ناڤەندا سەرەکی • نڤیسینگەها هەڤاڵ</h3>
-          <p class="brand-sub">ژمارا کۆرەکی (تەلەفۆن و واتسئەپ)</p>
-        </div>
-        <span class="tag-korek">کۆرەک (Korek)</span>
-      </div>
-
-      <div class="phone-box">
-        <span class="phone-num" id="phoneNumber">07504094862</span>
-        <button class="btn btn-secondary" onclick="copyPhone()">کۆپی بکە</button>
-      </div>
-
-      <div class="btn-row">
-        <a class="btn btn-call" href="tel:07504094862">تەلەفۆن بکە</a>
-        <a class="btn btn-wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">نامە ل واتسئەپ</a>
-      </div>
-    </section>
-
-    <section id="models">
-      <div class="section-title">
-        <h2>هەمی مۆدێلێن PlayStation (PS4 &amp; PS5)</h2>
-        <span class="badge-chip">ALL PLAYSTATION MODELS</span>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-head">
-            <span class="model-code">CUH-1000/1100/1200</span>
-            <span class="status-tag">PS4 FAT</span>
-          </div>
-          <h3>PS4 Fat</h3>
-          <p>پشتەڤانیا GoldHEN دکەت ل گۆرەی وەشانا Firmware ب شێوازێ Online و Offline.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="model-code">CUH-2xxx</span>
-            <span class="status-tag">PS4 SLIM</span>
-          </div>
-          <h3>PS4 Slim</h3>
-          <p>گونجایە بۆ PKG، Plugins، FTP، و کارکرنا ب Cache یان ب شەبەکە.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="model-code">CUH-7xxx</span>
-            <span class="status-tag">PS4 PRO</span>
-          </div>
-          <h3>PS4 Pro</h3>
-          <p>پشتەڤانیا GoldHEN دکەت ل گۆرەی وەشانا سیستەمی ب پێشکەفتی.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="model-code">Disc/Dig/Slim/Pro</span>
-            <span class="status-tag">PS5 ALL</span>
-          </div>
-          <h3>PS5 All Models</h3>
-          <p>پشکنین و زانیاری ل گۆرەی وەشانا فێرموێرا سیستەمێ PS5.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="firmwares">
-      <div class="section-title">
-        <h2>پشکەنەری فێرموێران (5.05 حەتا 14.20)</h2>
-        <span class="badge-chip">5.05 TO 14.20 CHECKER</span>
-      </div>
-
-      <div class="checker-box">
-        <h3>ژمارا فێرموێرا کۆنسۆلێ خۆ بنڤیسە یان ژ دوگمەیان هەلبژێرە</h3>
-        <div class="checker-controls">
-          <input
-            type="text"
-            id="fwInput"
-            class="checker-input"
-            placeholder="بۆ نموونە: 5.50، 6.72، 9.00، 11.00، 12.00، 13.00، 14.20..."
-            value="9.00"
-          />
-          <select id="consoleSelect" class="checker-select" onchange="checkFirmware()">
-            <option value="PS4">PS4</option>
-            <option value="PS5">PS5</option>
-          </select>
-          <button class="btn btn-call" onclick="checkFirmware()">بپشکنە (Check)</button>
-        </div>
-
-        <div class="fw-bar" id="fwQuickBar">
-          <button class="fw-btn" onclick="quickCheck('5.05', 'PS4', this)">5.05</button>
-          <button class="fw-btn" onclick="quickCheck('5.50', 'PS4', this)">5.50</button>
-          <button class="fw-btn" onclick="quickCheck('6.72', 'PS4', this)">6.72</button>
-          <button class="fw-btn" onclick="quickCheck('7.02', 'PS4', this)">7.02</button>
-          <button class="fw-btn" onclick="quickCheck('7.55', 'PS4', this)">7.55</button>
-          <button class="fw-btn" onclick="quickCheck('8.00', 'PS4', this)">8.00</button>
-          <button class="fw-btn active" onclick="quickCheck('9.00', 'PS4', this)">9.00</button>
-          <button class="fw-btn" onclick="quickCheck('9.60', 'PS4', this)">9.60</button>
-          <button class="fw-btn" onclick="quickCheck('10.00', 'PS4', this)">10.00</button>
-          <button class="fw-btn" onclick="quickCheck('11.00', 'PS4', this)">11.00</button>
-          <button class="fw-btn" onclick="quickCheck('11.50', 'PS4', this)">11.50</button>
-          <button class="fw-btn" onclick="quickCheck('12.00', 'PS4', this)">12.00</button>
-          <button class="fw-btn" onclick="quickCheck('12.50', 'PS4', this)">12.50</button>
-          <button class="fw-btn" onclick="quickCheck('13.00', 'PS4', this)">13.00</button>
-          <button class="fw-btn" onclick="quickCheck('14.00', 'PS4', this)">14.00</button>
-          <button class="fw-btn" onclick="quickCheck('14.20', 'PS4', this)">14.20</button>
-        </div>
-
-        <div class="checker-result" id="checkerResult">
-          <div class="checker-result-head">
-            <strong id="resTitle">PS4 — Firmware: 9.00</strong>
-            <span class="status-tag" id="resBadge">پشتەڤانیکری و چالاک</span>
-          </div>
-          <p id="resDesc">
-            فێرموێرا 9.00 ل سەر PS4 ب شێوازێ Online و Offline کار دکەت. بۆ هویرکاریێن زێدەتر ل گەل نڤیسینگەها هەڤاڵ بێژە.
-          </p>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-head">
-            <span class="status-tag">5.05 - 6.72</span>
-            <span class="model-code">PS4</span>
-          </div>
-          <h3>5.05 • 5.50 • 6.00 - 6.72</h3>
-          <p>وەشانێن بەر بەلاڤ یێن PS4؛ پشتەڤانیا GoldHEN و Payload دکەن ب Online و Offline.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="status-tag">7.00 - 9.60</span>
-            <span class="model-code">PS4</span>
-          </div>
-          <h3>7.02 • 7.55 • 8.00 • 9.00 • 9.60</h3>
-          <p>وەشانێن ناڤنجی و پێشکەفتی یێن PS4 ل گۆرەی وەشانا سیستەمی و رێنمایێن GoldHEN.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="status-tag">10.00 - 11.50</span>
-            <span class="model-code">PS4</span>
-          </div>
-          <h3>10.00 • 10.01 • 11.00 • 11.02 • 11.50</h3>
-          <p>پشکنین و رێکخستنا هۆست و پەیلۆدان ل گۆرەی وەشانا فێرموێرێ.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="warn-tag">12.00 - 14.20</span>
-            <span class="model-code">PS4 / PS5</span>
-          </div>
-          <h3>12.00 • 12.50 • 13.00 • 14.00 • 14.20</h3>
-          <p>وەشانێن نووتر (حەتا 14.20) ل گۆرەی رەوشا نوو یا ئامرازان و پشکنینا نڤیسینگەها هەڤاڵ دهێنە پشتڕاستکرن.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="workflows">
-      <div class="section-title">
-        <h2>شێوازێ کارکرنی: ب شەبەکە (Online) و بێ شەبەکە (Offline)</h2>
-        <span class="badge-chip">ONLINE &amp; OFFLINE</span>
-      </div>
-
-      <div class="workflow-box">
-        <div class="card-head">
-          <h3>ب شەبەکە (ONLINE) — Web Host &amp; DNS</h3>
-          <span class="status-tag">چالاک</span>
-        </div>
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div>
-            <strong>ڤەکرنا Browser یان Host یێ گونجای</strong>
-            <p>بچۆ ناڤ براوزەرێ کۆنسۆلێ و هۆستێ گونجای یێ فێرموێرا خۆ ڤەکە.</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div>
-            <strong>چالاککرنا GoldHEN / Payload</strong>
-            <p>GoldHEN کاربکە و چاڤدێریا سەرکەفتنا پرۆسەیێ بکە ل سەر شاشێ.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="workflow-box">
-        <div class="card-head">
-          <h3>بێ شەبەکە (OFFLINE) — USB, Cache &amp; Local</h3>
-          <span class="badge-chip">بێ ئینتەرنێت</span>
-        </div>
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div>
-            <strong>پاشەکەفتکرنا Cache یان ئامادەکرنا USB</strong>
-            <p>Cache د براوزەری دا پاشەکەفت بکە یان فایلێن پێدڤی ب ڕێکوپێکی ئامادە بکە.</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div>
-            <strong>سەلامەتی و Backup</strong>
-            <p>کۆنسۆلێ ب زۆری نەکوژینە ل کاتی کارکرنێ، و هەردەم Backup ژ داتایێن خۆ هەبە.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="launcher-box" id="contact">
-      <div class="launcher-header">
-        <div>
-          <h3>پەیوەندیا ڕاستەوخۆ • نڤیسینگەها هەڤاڵ</h3>
-          <p class="brand-sub" style="margin-top: 4px;">
-            بۆ پشکنینا فێرموێرا کۆنسۆلا خۆ (5.05 - 14.20) یان هەر پرسیارەکا دی، پەیوەندیێ بکە یان نامەکێ ل واتسئەپ بنێرە.
-          </p>
-        </div>
-        <span class="tag-korek">کۆرەک (Korek)</span>
-      </div>
-
-      <div class="phone-box">
-        <span class="phone-num">07504094862</span>
-        <button class="btn btn-secondary" onclick="copyPhone()">کۆپی بکە</button>
-      </div>
-
-      <div class="btn-row">
-        <a class="btn btn-call" href="tel:07504094862">تەلەفۆن بکە</a>
-        <a class="btn btn-wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">نامە ل واتسئەپ</a>
-        <button class="btn btn-secondary" onclick="copyPhone()">کۆپی بکە</button>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div>نڤیسینگەها هەڤاڵ • GoldHEN Hub بۆ PS4 و PS5 • 5.05 - 14.20</div>
-      <div style="margin-top:4px;">کۆرەک (Korek): 07504094862</div>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast">ژمارە هاتە کۆپیکرن: 07504094862</div>
-
-  <script>
-    function copyPhone() {
-      const num = "07504094862";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(num).catch(() => {});
-      }
-      const toast = document.getElementById("toast");
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    function quickCheck(fw, consoleType, btn) {
-      document.querySelectorAll("#fwQuickBar .fw-btn").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById("fwInput").value = fw;
-      document.getElementById("consoleSelect").value = consoleType;
-      checkFirmware();
-    }
-
-    function checkFirmware() {
-      const raw = document.getElementById("fwInput").value.trim();
-      const consoleType = document.getElementById("consoleSelect").value;
-      const titleEl = document.getElementById("resTitle");
-      const badgeEl = document.getElementById("resBadge");
-      const descEl = document.getElementById("resDesc");
-
-      const val = raw || "نەهاتیە نڤیسین";
-      const num = parseFloat(val);
-      titleEl.textContent = consoleType + " — Firmware: " + val;
-
-      if (consoleType === "PS5") {
-        badgeEl.className = "warn-tag";
-        badgeEl.textContent = "پشکنینا سیستەمی پێدڤیە";
-        descEl.textContent =
-          "بۆ PS5 (وەشانا " +
-          val +
-          ")، رەوش ل گۆرەی وەشانا نڤیسینگەهێ و سیستەمی دهێتە پشکنین. ل گەل نڤیسینگەها هەڤاڵ (07504094862) بێژە.";
-        return;
-      }
-
-      if (!isNaN(num) && num >= 5.0 && num <= 11.5) {
-        badgeEl.className = "status-tag";
-        badgeEl.textContent = "پشتەڤانیکری (PS4)";
-        descEl.textContent =
-          "فێرموێرا " +
-          val +
-          " ل سەر PS4 د بازنەیا 5.05 حەتا 11.50 دا یە و ل گۆرەی وەشانێ ب Online و Offline دهێتە کارکرن.";
-      } else if (!isNaN(num) && num > 11.5 && num <= 14.5) {
-        badgeEl.className = "warn-tag";
-        badgeEl.textContent = "وەشانا نوو — پێدڤی ب پشکنینێ یە";
-        descEl.textContent =
-          "فێرموێرا " +
-          val +
-          " ژ وەشانێن نووترە (حەتا 14.20+). بۆ زانینا رەوشا نوو یا هۆست و ئامرازان، راستەوخۆ ل گەل نڤیسینگەها هەڤاڵ باخڤە.";
-      } else {
-        badgeEl.className = "warn-tag";
-        badgeEl.textContent = "پێدڤی ب پشتڕاستکرنێ یە";
-        descEl.textContent =
-          "بۆ فێرموێرا " +
-          val +
-          " ل سەر PS4، ژمارا فێرموێرا دروست بنڤیسە یان ل گەل نڤیسینگەها هەڤاڵ (07504094862) پشتڕاست بە.";
-      }
-    }
-
-    function setLang(lang, btn) {
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      if (lang === "en") {
-        document.documentElement.lang = "en";
-        document.documentElement.dir = "ltr";
-      } else if (lang === "ar") {
-        document.documentElement.lang = "ar";
-        document.documentElement.dir = "rtl";
-      } else {
-        document.documentElement.lang = "ku";
-        document.documentElement.dir = "rtl";
-      }
-    }
-  </script>
-</body>
-</html>
+      color: var(--text
