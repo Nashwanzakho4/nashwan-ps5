@@ -333,22 +333,29 @@
 
     <script>
         function copyPhone() {
-            const phone = document.getElementById('phoneText').innerText;
-            navigator.clipboard.writeText(phone);
-            const btn = document.querySelector('.copy-btn');
-            btn.innerText = 'هاتە کۆپیکرن ✓';
-            btn.style.background = '#10b981';
-            btn.style.color = '#042f2e';
-            setTimeout(() => {
-                btn.innerText = 'کۆپی بکە';
-                btn.style.background = 'rgba(255, 255, 255, 0.08)';
-                btn.style.color = '#f8fafc';
-            }, 2000);
+            var phoneEl = document.getElementById('phoneText');
+            var phone = phoneEl ? phoneEl.innerText : '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(phone);
+            }
+            var btn = document.querySelector('.copy-btn');
+            if (btn) {
+                btn.innerText = 'هاتە کۆپیکرن ✓';
+                btn.style.background = '#10b981';
+                btn.style.color = '#042f2e';
+                setTimeout(function () {
+                    btn.innerText = 'کۆپی بکە';
+                    btn.style.background = 'rgba(255, 255, 255, 0.08)';
+                    btn.style.color = '#f8fafc';
+                }, 2000);
+            }
         }
 
         function checkFirmware() {
-            const val = parseFloat(document.getElementById('fwInput').value);
-            const res = document.getElementById('checkResult');
+            var fwEl = document.getElementById('fwInput');
+            var val = parseFloat(fwEl ? fwEl.value : '');
+            var res = document.getElementById('checkResult');
+            if (!res) return;
             res.style.display = 'block';
 
             if (isNaN(val)) {
@@ -359,124 +366,72 @@
 
             if (val >= 5.05 && val <= 14.20) {
                 res.style.color = '#10b981';
-                res.innerText = `✓ پیرۆزە! ڤێرژنێ (${val.toFixed(2)}) ل نڤیسینگەها هەڤال بەردەستە.`;
+                res.innerText = 'پیرۆزە! ڤێرژنێ (' + val.toFixed(2) + ') ل نڤیسینگەها هەڤال بەردەستە.';
             } else {
                 res.style.color = '#fbbf24';
-                res.innerText = `✕ ببورە، ڤێرژنێ (${val.toFixed(2)}) د ناڤبەرا 5.05 هەتا 14.20 دا نینە. پەیوەندیێ ب مە بکە.`;
-          <script>
+                res.innerText = 'ببورە، ڤێرژنێ (' + val.toFixed(2) + ') د ناڤبەرا 5.05 هەتا 14.20 دا نینە. پەیوەندیێ ب مە بکە.';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
-         var box = document.querySelector('.checker-box');
-        if (!box) return;
+            var box = document.querySelector('.checker-box');
+            if (!box) return;
 
-       // ل ڤێرێ هەر فێرموێرەکێ ب فایلێ وی یێ گونجای د ناڤ رێپۆزیتۆریێ دا ببەستە
-      var payloadMap = {
-        '9.00': './goldhen-900.bin',
-        '11.00': './goldhen-1100.bin',
-        '13.52': './goldhen.bin'
-       };
+            // ل ڤێرێ هەر فێرموێرەکێ ب فایلێ وی یێ گونجای د ناڤ رێپۆزیتۆریێ دا ببەستە
+            var payloadMap = {
+                '9.00': './goldhen-900.bin',
+                '11.00': './goldhen-1100.bin',
+                '13.52': './goldhen-1352.bin'
+            };
 
-      var btn = document.createElement('button');
-      btn.type = 'button';
-           btn.innerText = 'چالاککرنا GoldHEN';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.innerText = 'چالاککرنا GoldHEN';
             btn.style.cssText = 'width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;cursor:pointer;';
 
-             btn.onclick = function () {
-            var res = document.getElementById('checkResult');
-             var fwInput = document.getElementById('fwInput');
-              var fw = (fwInput && fwInput.value ? fwInput.value : '').trim() || 'خۆکار';
-              var targetFile = payloadMap[fw] || './goldhen.bin';
+            btn.onclick = function () {
+                var res = document.getElementById('checkResult');
+                var fwInput = document.getElementById('fwInput');
+                var rawFw = fwInput && fwInput.value ? fwInput.value : '';
+                var fw = rawFw.replace(/^\s+|\s+$/g, '') || 'خۆکار';
+                var targetFile = payloadMap[fw] || './goldhen.bin';
 
-                 if (res) {
+                if (res) {
                     res.style.display = 'block';
                     res.style.color = '#fbbf24';
-                 res.innerText = 'پشکنینا فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ')...';
-                   }
+                    res.innerText = 'پشکنینا فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ')...';
+                }
 
-                  var xhr = new XMLHttpRequest();
-                  xhr.open('GET', targetFile, true);
-                  xhr.responseType = 'arraybuffer';
-                  xhr.setRequestHeader('Cache-Control', 'no-cache');
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', targetFile, true);
+                xhr.responseType = 'arraybuffer';
 
-                  xhr.onload = function () {
+                xhr.onload = function () {
                     if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
-                      if (res) {
-                        res.style.color = '#10b981';
-                        res.innerText = 'فایلێ (' + targetFile + ') هاتە دۆزین (' + xhr.response.byteLength + ' bytes) بۆ ڤێرژنێ (' + fw + ').';
-                      }
+                        if (res) {
+                            res.style.color = '#10b981';
+                            res.innerText = 'فایلێ (' + targetFile + ') هاتە دۆزین (' + xhr.response.byteLength + ' bytes) بۆ ڤێرژنێ (' + fw + ').';
+                        }
                     } else {
-                      if (res) {
-                        res.style.color = '#f87171';
-                        res.innerText = 'فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ') نەهاتە دۆزین (' + xhr.status + ').';
-                      }
+                        if (res) {
+                            res.style.color = '#f87171';
+                            res.innerText = 'فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ') نەهاتە دۆزین (' + xhr.status + ').';
+                        }
                     }
-                  };
+                };
 
-                  xhr.onerror = function () {
+                xhr.onerror = function () {
                     if (res) {
-                      res.style.color = '#f87171';
-                      res.innerText = 'فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ') نەهاتە دۆزین یان هەڵە چێبوو.';
+                        res.style.color = '#f87171';
+                        res.innerText = 'فایلێ (' + targetFile + ') بۆ ڤێرژنێ (' + fw + ') نەهاتە دۆزین یان هەڵە چێبوو.';
                     }
-                  };
+                };
 
-                  xhr.send();
-                      };
+                xhr.send();
+            };
 
-                      box.appendChild(btn);
-                       });
-                         </script>
-                              </body>
-                               </html>
-           }
-         <script>
-        document.addEventListener('DOMContentLoaded', () => {
-         const box = document.querySelector('.checker-box');
-        if (!box) return;
-
-       // ل ڤێرێ هەر فێرموێرەکێ ب فایلێ وی یێ گونجای د ناڤ رێپۆزیتۆریێ دا ببەستە
-      const payloadMap = {
-        '9.00': './goldhen-900.bin',
-        '11.00': './goldhen-1100.bin',
-        '13.52': './goldhen-1352.bin'
-       };
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-           btn.innerText = 'چالاککرنا GoldHEN';
-            btn.style.cssText = 'width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;cursor:pointer;';
-  
-             btn.onclick = async () => {
-            const res = document.getElementById('checkResult');
-             const fw = (document.getElementById('fwInput')?.value || '').trim() || 'خۆکار';
-              const targetFile = payloadMap[fw] || './goldhen.bin';
-
-                 if (res) {
-                    res.style.display = 'block';
-                    res.style.color = '#fbbf24';
-                 res.innerText = `⏳ پشکنینا فایلێ (${targetFile}) بۆ ڤێرژنێ (${fw})...`;
-                   }
-  
-                  و  try {
-                  const response = await fetch(targetFile, { cache: 'no-store' });
-                    if (!response.ok) {
-                     throw new Error(`HTTP ${response.status}`);
-                   }
-                    const buffer = await response.arrayBuffer();
-                     if (res) {
-                     res.style.color = '#10b981';
-                       res.innerText = `✓ فایلێ (${targetFile}) هاتە دۆزین (${buffer.byteLength} bytes) بۆ ڤێرژنێ (${fw}).`;
-                      }
-                     } catch (e) {
-                     if (res) {
-                      res.style.color = '#f87171';
-                      res.innerText = `✕ فایلێ (${targetFile}) بۆ ڤێرژنێ (${fw}) نەهاتە دۆزین یان هەڵە چێبوو.`;
-                       }
-                      }
-                      };
-   
-                      box.appendChild(btn);
-                       });
-                         </script>
-                            }
-                              </script>
-                              </body>
-                               </html>
+            box.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
