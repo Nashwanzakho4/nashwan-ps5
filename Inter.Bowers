@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نڤیسینگەها هەڤاڵ - PS Host</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 22%, #2c6be8 0%, #0f348a 55%, #06163f 100%);
+      color: #ffffff;
+      padding: 16px 12px 28px;
+    }
+
+    .site-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* هێما و زانیاریێن سەری وەکی شێوازێ پلایستەیشنێ */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .top-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* رێزا کارتان وەکی دیمەنێ وێنەیێ رەسمی */
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr 0.72fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .side-card {
+      height: 170px;
+      border-radius: 8px;
+      background: linear-gradient(150deg, rgba(13, 35, 89, 0.92), rgba(6, 17, 48, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .side-card .tag {
+      font-size: 10px;
+      color: #8ab4ff;
+      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .side-card .title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .side-card .sub {
+      font-size: 11px;
+      color: #cfe0ff;
+      margin-top: 6px;
+    }
+
+    /* کارتا سەرەکی د ناڤەراستێ دا */
+    .center-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid #66a3ff;
+      box-shadow: 0 0 28px rgba(77, 148, 255, 0.55), 0 16px 34px rgba(0, 0, 0, 0.45);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 2px,
+          transparent 2px,
+          transparent 22px
+        ),
+        linear-gradient(160deg, #1648b8 0%, #0d2b73 55%, #081a47 100%);
+      padding: 16px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 245px;
+    }
+
+    .shop-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .ps-visual-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 4px 0 10px;
+    }
+
+    .sym-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #79b8ff;
+      text-shadow: 0 0 8px rgba(121, 184, 255, 0.6);
+    }
+
+    .ps-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.15);
+    }
+
+    .phone-box {
+      width: 100%;
+      background: rgba(4, 15, 42, 0.82);
+      border: 1px solid rgba(130, 180, 255, 0.45);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffd54f;
+      direction: ltr;
+    }
+
+    .start-label {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #dce8ff;
+      opacity: 0.92;
+      text-align: center;
+    }
+
+    /* ناڤێ HAVAL ل لایێ راستێ */
+    .side-brand-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-left: 6px;
+    }
+
+    .brand-haval {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* دوگمەیێن خێرا یێن وێبسایتی */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-action {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: 0.2s ease;
+    }
+
+    .btn-whatsapp {
+      background: #1ea34a;
+      border-color: #38c967;
+    }
+
+    /* پشکا زانیاریێن نڤیسینگەهێ */
+    .info-panel {
+      background: rgba(5, 16, 46, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: #8ab4ff;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .bottom-browser-icon {
+      display: flex;
+      justify-content: center;
+      font-size: 22px;
+      opacity: 0.85;
+      padding-top: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .side-card {
+        height: 155px;
+      }
+
+      .side-card .title {
+        font-size: 12px;
+      }
+
+      .shop-name {
+        font-size: 17px;
+      }
+
+      .ps-emblem {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+      }
+
+      .phone-box {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="top-bar">
+      <div class="top-icons">
+        <span>＋</span>
+        <span>🔍</span>
+      </div>
+      <span class="badge-pill">نڤیسینگەها هەڤاڵ • PS Host</span>
+    </header>
+
+    <main>
+      <section class="showcase-row">
+        <div class="side-card">
+          <span class="tag">PS4 / PS5</span>
+          <div class="title">GAMES &amp; HEN</div>
+          <div class="sub">زاخۆ • گەڤەن</div>
+        </div>
+
+        <div class="center-card">
+          <div class="shop-name">نڤیسینگەها هەڤاڵ</div>
+
+          <div class="ps-visual-box">
+            <div class="sym-col">
+              <span>△</span>
+              <span>○</span>
+            </div>
+
+            <div class="ps-emblem">PS</div>
+
+            <div class="sym-col">
+              <span>□</span>
+              <span>✕</span>
+            </div>
+          </div>
+
+          <div class="phone-box">07504094862</div>
+          <div class="start-label">Start • نڤیسینگەها هەڤاڵ</div>
+        </div>
+
+        <div class="side-card">
+          <span class="tag">SUPPORT</span>
+          <div class="title">07504094862</div>
+          <div class="sub">10:00 AM – 01:00 AM</div>
+        </div>
+      </section>
+
+      <div class="side-brand-row">
+        <div class="brand-haval">HAVAL</div>
+      </div>
+
+      <div class="actions-row">
+        <a class="btn-action btn-whatsapp" href="https://wa.me/9647504094862" target="_blank" rel="noopener">
+          پەیوەندی ب واتسئەپێ
+        </a>
+        <a class="btn-action" href="tel:07504094862">
+          تێلەفۆن: 07504094862
+        </a>
+      </div>
+
+      <section class="info-panel">
+        <div class="info-item">
+          <strong>ناڤێ نڤیسینگەهێ</strong>
+          نڤیسینگەها هەڤاڵ — یاریێن PS4 و PS5
+        </div>
+        <div class="info-item">
+          <strong>ناڤونیشان</strong>
+          زاخۆ، بازاریێ گەڤەن ل قەیسەری
+        </div>
+        <div class="info-item">
+          <strong>دەمێن کارکرنێ</strong>
+          هەمی رۆژان: 10:00 سپێدێ تا 01:00 شەڤ
+        </div>
+        <div class="info-item">
+          <strong>پەیوەندی و واتسئەپ</strong>
+          <span dir="ltr">07504094862</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-browser-icon" title="Internet Browser">
+      🌐
+    </footer>
+  </div>
+</body>
+</html>
