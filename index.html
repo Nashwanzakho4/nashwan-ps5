@@ -1,165 +1,370 @@
 <!DOCTYPE html>
-<html manifest="cache.manifest">
+<html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAVAL OFFICE - 07504094862</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      background: #070b14;
-      color: #f8fafc;
-      font-family: Arial, Helvetica, sans-serif;
-      min-height: 100vh;
-      padding: 24px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 12px;
-      margin-bottom: 24px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-size: 22px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      color: #ffffff;
-    }
-
-    .brand-phone {
-      font-size: 20px;
-      font-weight: bold;
-      color: #34d399;
-    }
-
-    .box {
-      max-width: 780px;
-    }
-
-    .main-status {
-      font-size: 22px;
-      font-weight: bold;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .info-line {
-      font-size: 16px;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
-
-    .cache-line {
-      font-size: 14px;
-      color: #34d399;
-      margin-top: 12px;
-    }
-
-    .muted-line {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <div class="brand-title">HAVAL OFFICE</div>
-    <div class="brand-phone">07504094862</div>
-  </div>
-
-  <div class="box">
-    <div class="main-status" id="mainStatus">HAVAL OFFICE - 07504094862</div>
-    <div class="info-line" id="fwInfo">Detecting firmware (5.05 - 14.20)...</div>
-    <div class="info-line" id="netInfo">Checking connection mode...</div>
-    <div class="cache-line" id="cacheInfo">Offline cache: preparing...</div>
-    <div class="muted-line">HAVAL OFFICE • PS4 &amp; PS5 • Firmware 5.05 - 14.20 • Call / WhatsApp: 07504094862</div>
-  </div>
-
-  <script>
-    (function () {
-      var ua = navigator.userAgent || "";
-      var fwEl = document.getElementById("fwInfo");
-      var netEl = document.getElementById("netInfo");
-      var cacheEl = document.getElementById("cacheInfo");
-
-      var ps4Match = ua.match(/PlayStation 4\/([0-9.]+)/i);
-      var ps5Match = ua.match(/PlayStation 5\/([0-9.]+)/i);
-
-      if (ps4Match && ps4Match[1]) {
-        fwEl.innerHTML = "Detected: PS4 Firmware " + ps4Match[1] + " (Range 5.05 - 14.20)";
-      } else if (ps5Match && ps5Match[1]) {
-        fwEl.innerHTML = "Detected: PS5 Firmware " + ps5Match[1] + " (Range 5.05 - 14.20)";
-      } else if (/PlayStation 4/i.test(ua)) {
-        fwEl.innerHTML = "Detected: PS4 Console (Range 5.05 - 14.20) • HAVAL OFFICE 07504094862";
-      } else if (/PlayStation 5/i.test(ua)) {
-        fwEl.innerHTML = "Detected: PS5 Console (Range 5.05 - 14.20) • HAVAL OFFICE 07504094862";
-      } else {
-        fwEl.innerHTML = "Firmware Range: 5.05 - 14.20 • HAVAL OFFICE • 07504094862";
-      }
-
-      function updateNetStatus() {
-        var isOnline = typeof navigator.onLine === "boolean" ? navigator.onLine : true;
-        netEl.innerHTML = isOnline
-          ? "Mode: ONLINE • HAVAL OFFICE (07504094862)"
-          : "Mode: OFFLINE • HAVAL OFFICE (07504094862)";
-      }
-
-      updateNetStatus();
-      window.addEventListener("online", updateNetStatus, false);
-      window.addEventListener("offline", updateNetStatus, false);
-
-      if (window.applicationCache) {
-        var ac = window.applicationCache;
-        if (ac.status === ac.UNCACHED) {
-          cacheEl.innerHTML = "Offline cache: not cached yet • HAVAL OFFICE (07504094862)";
-        } else if (ac.status === ac.DOWNLOADING || ac.status === ac.CHECKING) {
-          cacheEl.innerHTML = "Offline cache: downloading... • HAVAL OFFICE (07504094862)";
-        } else if (ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
-          cacheEl.innerHTML = "Offline cache: CACHED & READY • HAVAL OFFICE (07504094862)";
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نڤیسینگەها هەڤال - PS4 & PS5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #111827;
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.3);
+            --accent: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
         }
 
-        ac.addEventListener("checking", function () {
-          cacheEl.innerHTML = "Offline cache: checking... • HAVAL OFFICE (07504094862)";
-        }, false);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+        }
 
-        ac.addEventListener("downloading", function () {
-          cacheEl.innerHTML = "Offline cache: caching files... • HAVAL OFFICE (07504094862)";
-        }, false);
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.12), transparent 35%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-        ac.addEventListener("cached", function () {
-          cacheEl.innerHTML = "Offline cache: CACHED & READY OFFLINE • HAVAL OFFICE (07504094862)";
-        }, false);
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
 
-        ac.addEventListener("updateready", function () {
-          try {
-            ac.swapCache();
-          } catch (e) {}
-          cacheEl.innerHTML = "Offline cache: UPDATED & CACHED • HAVAL OFFICE (07504094862)";
-        }, false);
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
 
-        ac.addEventListener("noupdate", function () {
-          cacheEl.innerHTML = "Offline cache: CACHED & READY OFFLINE • HAVAL OFFICE (07504094862)";
-        }, false);
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
 
-        ac.addEventListener("error", function () {
-          cacheEl.innerHTML = "Offline cache: check manifest / connection • HAVAL OFFICE (07504094862)";
-        }, false);
-      } else {
-        cacheEl.innerHTML = "Standard browser mode • HAVAL OFFICE (07504094862)";
-      }
-    })();
-  </script>
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            margin-bottom: 14px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .phone-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .phone-number {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            direction: ltr;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .info-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .info-value.highlight {
+            color: var(--primary);
+        }
+
+        .checker-box {
+            background: rgba(59, 130, 246, 0.06);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .checker-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #93c5fd;
+        }
+
+        .checker-input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .checker-input-group input {
+            flex: 1;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .checker-input-group input:focus {
+            border-color: var(--accent);
+        }
+
+        .checker-input-group button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .checker-input-group button:hover {
+            opacity: 0.9;
+        }
+
+        #checkResult {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background: var(--primary);
+            color: #042f2e;
+            box-shadow: 0 10px 20px -5px var(--primary-glow);
+        }
+
+        .btn-call {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="badge">
+                <span class="dot"></span>
+                <span>شێوازێ ئۆنلاین (ONLINE)</span>
+            </div>
+            <h1>نڤیسینگەها هەڤال</h1>
+            <p class="subtitle">خزمەتگوزاریێن PS4 و PS5 ب باشترین شێواز</p>
+        </div>
+
+        <div class="phone-box">
+            <span class="phone-number" id="phoneText">07504094862</span>
+            <button class="copy-btn" onclick="copyPhone()">کۆپی بکە</button>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="info-label">ئامیرێن بەردەست</span>
+                <span class="info-value">PS4 & PS5</span>
+            </div>
+            <div class="info-card">
+                <span class="info-label">ڤێرژنێن پشتەڤانیکری</span>
+                <span class="info-value highlight" dir="ltr">5.05 - 14.20</span>
+            </div>
+            <div class="info-card">
+                <span class="info-label">شێوازێ کارکرنێ</span>
+                <span class="info-value highlight">شێوازێ براوزەرێ ئاسایی</span>
+            </div>
+        </div>
+
+        <div class="checker-box">
+            <div class="checker-title">پشکنینا ڤێرژنێ ئامیرێ خۆ بکە (Firmware):</div>
+            <div class="checker-input-group">
+                <input type="number" step="0.01" id="fwInput" placeholder="بۆ نموونە: 9.00 یان 11.00">
+                <button onclick="checkFirmware()">پشکنین</button>
+            </div>
+            <div id="checkResult"></div>
+        </div>
+
+        <div class="actions">
+            <a href="https://wa.me/9647504094862" target="_blank" class="btn btn-whatsapp">
+                واتسئاپ
+            </a>
+            <a href="tel:07504094862" class="btn btn-call">
+                پەیوەندی
+            </a>
+        </div>
+
+        <div class="footer">
+            نڤیسینگەها هەڤال • هەمی ماف پاراستینە © 2026
+        </div>
+    </div>
+
+    <script>
+        function copyPhone() {
+            const phone = document.getElementById('phoneText').innerText;
+            navigator.clipboard.writeText(phone);
+            const btn = document.querySelector('.copy-btn');
+            btn.innerText = 'هاتە کۆپیکرن ✓';
+            btn.style.background = '#10b981';
+            btn.style.color = '#042f2e';
+            setTimeout(() => {
+                btn.innerText = 'کۆپی بکە';
+                btn.style.background = 'rgba(255, 255, 255, 0.08)';
+                btn.style.color = '#f8fafc';
+            }, 2000);
+        }
+
+        function checkFirmware() {
+            const val = parseFloat(document.getElementById('fwInput').value);
+            const res = document.getElementById('checkResult');
+            res.style.display = 'block';
+
+            if (isNaN(val)) {
+                res.style.color = '#f87171';
+                res.innerText = 'هیڤیە ژمارەکا دروست یا ڤێرژنی بنڤیسە!';
+                return;
+            }
+
+            if (val >= 5.05 && val <= 14.20) {
+                res.style.color = '#10b981';
+                res.innerText = `✓ پیرۆزە! ڤێرژنێ (${val.toFixed(2)}) ل نڤیسینگەها هەڤال بەردەستە.`;
+            } else {
+                res.style.color = '#fbbf24';
+                res.innerText = `✕ ببورە، ڤێرژنێ (${val.toFixed(2)}) د ناڤبەرا 5.05 هەتا 14.20 دا نینە. پەیوەندیێ ب مە بکە.`;
+            }
+        }
+    </script>
 </body>
 </html>
