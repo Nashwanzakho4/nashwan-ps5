@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نڤیسینگەها هەڤاڵ | Haval Office — Zakho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-soft: #0d121d;
+      --surface: rgba(16, 22, 36, 0.88);
+      --surface-2: rgba(23, 31, 50, 0.92);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #22c55e;
+      --closed: #f97316;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1160px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 15, 0.8);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #06101d;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .brand-title { font-weight: 800; font-size: 1.08rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050b14;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border: 0;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .live-pill.open {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .live-pill.closed {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Quick Contact Box */
+    .info-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .info-label { color: var(--muted); font-size: 0.83rem; }
+    .info-val { font-weight: 700; font-size: 0.95rem; }
+
+    /* Sections */
+    section { padding: 28px 0; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head h2 { font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 800; }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 6px; }
+    .mini-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Firmware Checker */
+    .fw-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .fw-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .fw-chip:hover { border-color: var(--accent); }
+    .fw-chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border-color: transparent;
+    }
+
+    .fw-result {
+      padding: 18px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .fw-result h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; color: #7dd3fc; }
+    .fw-result p { color: var(--muted); font-size: 0.93rem; margin-bottom: 12px; }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .toast {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    footer {
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+      padding: 22px 0 34px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-badge">H</div>
+        <div>
+          <div class="brand-title" id="brandTitle">نڤیسینگەها هەڤاڵ</div>
+          <div class="brand-sub" id="brandSub">زاخۆ • خزمەتگوزاریێن نڤیسینگەهێ و کۆنسۆلان</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#models" id="navModels">مۆدێل</a>
+        <a href="#firmware" id="navFw">پشکنینا فێرموێر</a>
+        <a href="#workflow" id="navWork">شێوازێ کارکرنێ</a>
+        <a href="#services" id="navSrv">خزمەتگوزاری</a>
+        <a href="#contact" id="navContact">پەیوەندی</a>
+      </nav>
+
+      <div class="lang-switch" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn active" data-lang="ku">KUR</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow" id="heroEyebrow">نڤیسینگەها هەڤاڵ — زاخۆ</div>
+        <h1 id="heroTitle">خزمەتگوزاریێن نڤیسینگەهێ و پلەیستەیشن ب شێوازەکێ خێرا و باوەڕپێکری</h1>
+        <p class="lead" id="heroLead">
+          پشتگیری بۆ مۆدێلێن PS4 و PS5، پشکنینا ڤێرژنا فێرموێرێ، کارکرنا ب شێوازێ Online و Offline، و خزمەتگوزاریێن گشتی یێن نڤیسینگەهێ ل زاخۆ.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#firmware" class="btn btn-primary" id="heroBtnFw">پشکنینا فێرموێرێ</a>
+          <a href="tel:07504094862" class="btn" id="heroBtnCall">پەیوەندی: 07504094862</a>
+          <a href="https://wa.me/9647504094862" target="_blank" rel="noopener" class="btn btn-wa" id="heroBtnWa">واتسئەپ</a>
+        </div>
+
+        <div class="status-banner">
+          <div>
+            <strong id="hoursLabel">دەمێ ڤەکرنێ:</strong>
+            <span id="hoursText">10:00 سپێدێ هەتا 1.00 شەڤ</span>
+          </div>
+          <span class="live-pill" id="liveBadge">
+            <span class="dot"></span>
+            <span id="liveText">پشکنین...</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.2rem; font-weight: 800;" id="quickTitle">زانیاریێن خێرا یێن پەیوەندیێ</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;" id="quickSub">
+          دشێی ژمارەیا کۆرەکێ کۆپی بکەی یان ڕاستەوخۆ پەیوەندیێ بکەی.
+        </p>
+
+        <div class="info-list">
+          <div class="info-row">
+            <div>
+              <div class="info-label" id="lblPhone">مۆبایل (کۆرەک)</div>
+              <div class="info-val" dir="ltr">07504094862</div>
+            </div>
+            <button class="btn" type="button" id="copyBtn">کۆپی بکە</button>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <div class="info-label" id="lblHours">دەمژمێرێن کاری</div>
+              <div class="info-val" id="quickHours">10:00 سپێدێ هەتا 1.00 شەڤ</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <div class="info-label" id="lblLoc">ناڤونیشان</div>
+              <div class="info-val" id="quickLoc">زاخۆ، هەرێما کوردستانێ</div>
+            </div>
+            <a href="#contact" class="btn" id="quickBookBtn">ناردنا داخوازیێ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section id="models">
+      <div class="sec-head">
+        <h2 id="modelsTitle">مۆدێلێن کۆنسۆلان</h2>
+        <p id="modelsSub">پشتگیری بۆ زنجیرەیێن جودا یێن PS4 و PS5.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card mini-card">
+          <h3>PS4 Fat</h3>
+          <p id="m1Desc">چاککرن، خاوێنکرن، گۆڕینا مەعجونی، و چارەسەرکرنا کێشەیێن سیستەمی و یاریان.</p>
+        </div>
+        <div class="card mini-card">
+          <h3>PS4 Slim</h3>
+          <p id="m2Desc">خزمەتگوزاریێن سوفتوێر و هاردوێر ب شێوازەکێ رێکخستی و خێرا.</p>
+        </div>
+        <div class="card mini-card">
+          <h3>PS4 Pro</h3>
+          <p id="m3Desc">باشترکرنا ساردی و ئاستێ کارکرنێ ل ژێر فشارا یاریێن گران.</p>
+        </div>
+        <div class="card mini-card">
+          <h3>PS5 Disc / Digital / Slim / Pro</h3>
+          <p id="m4Desc">پشتگیری بۆ هەمی مۆدێلێن PS5 ب رێنمایێن دروست و پاراستنا ئامێری.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Firmware Checker -->
+    <section id="firmware">
+      <div class="sec-head">
+        <h2 id="fwTitle">پشکنینا ڤێرژنا فێرموێرێ</h2>
+        <p id="fwSub">ڤێرژنا ئامێرێ خۆ هەلبژێرە دا بزان کا چ بژاردە و هاریکاری بۆ تە هەنە.</p>
+      </div>
+
+      <div class="card">
+        <div class="fw-chips" id="fwChips">
+          <button class="fw-chip active" data-fw="5.05">5.05</button>
+          <button class="fw-chip" data-fw="6.72">6.72</button>
+          <button class="fw-chip" data-fw="7.02">7.02</button>
+          <button class="fw-chip" data-fw="7.55">7.55</button>
+          <button class="fw-chip" data-fw="9.00">9.00</button>
+          <button class="fw-chip" data-fw="11.00">11.00</button>
+          <button class="fw-chip" data-fw="ps5">PS5 Firmwares</button>
+          <button class="fw-chip" data-fw="other">All Other FWs</button>
+        </div>
+
+        <div class="fw-result" id="fwResultBox">
+          <h3 id="fwResultTitle">فێرموێر 5.05</h3>
+          <p id="fwResultDesc">ئێک ژ ڤێرژنێن ناسیار یێن PS4 یە؛ دشێین ب شێوازێ Offline یان رێکخستی هاریکاریا تە بکەین ل گۆرەی پێدڤیا ئامێری.</p>
+          <a href="#contact" class="btn btn-primary" id="fwAskBtn">داخوازیا پشکنینێ ل نڤیسینگەهێ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Online & Offline Workflow -->
+    <section id="workflow">
+      <div class="sec-head">
+        <h2 id="workTitle">شێوازێ کارکرنێ: Online و Offline</h2>
+        <p id="workSub">هەردوو رێکێن ئۆنلاین و ئۆفلاین ل گۆرەی جۆرێ کار و ڤێرژنا سیستەمی دهێنە رێکخستن.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card mini-card">
+          <h3 id="onlineTitle">Online</h3>
+          <p id="onlineDesc">بۆ کاروبارێن پەیوەندیدار ب ئینتەرنێتێ، ئەپدەیتکرن، رێکخستنا هەژماران و پشکنینا راستەوخۆ ل نڤیسینگەهێ.</p>
+        </div>
+        <div class="card mini-card">
+          <h3 id="offlineTitle">Offline</h3>
+          <p id="offlineDesc">بۆ ئامێر و سیستەمێن کو پێدڤی ب کارکرنا بێ ئینتەرنێت یان فایلێن ناوخۆیی هەنە ب پاراستنا جێگیرییا ئامێری.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="sec-head">
+        <h2 id="srvTitle">خزمەتگوزاریێن نڤیسینگەهێ و کۆنسۆلان</h2>
+        <p id="srvSub">خزمەتگوزاریێن رۆژانە ب شێوازەکێ خێرا و بێ ئالۆزی.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card mini-card">
+          <h3 id="s1Title">پشکنینا فێرموێر و سیستەمی</h3>
+          <p id="s1Desc">دیتنا ڤێرژنا دروست و هەلبژارتنا رێکا گونجاو بۆ ئامێرێ تە.</p>
+        </div>
+        <div class="card mini-card">
+          <h3 id="s2Title">دانان و رێکخستنا یاری و فایلان</h3>
+          <p id="s2Desc">رێکخستنا یاری، ئەپ و فایلان ب شێوازەکێ رێکوپێک و سەقامگیر.</p>
+        </div>
+        <div class="card mini-card">
+          <h3 id="s3Title">خاوێنکرن و چاڤدێرییا ئامێری</h3>
+          <p id="s3Desc">پاراستنا ئامێری ژ گەرمییا زێدە و تۆزی دا تەمەنێ ئامێری درێژتر ببیت.</p>
+        </div>
+        <div class="card mini-card">
+          <h3 id="s4Title">راوێژکاری و پشتگیرییا نڤیسینگەهێ</h3>
+          <p id="s4Desc">بەرسڤدانا پرسیاران و هاریکاریکرنا کڕیاران ب شێوازەکێ راستەوخۆ ل زاخۆ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="sec-head">
+        <h2 id="contactTitle">پەیوەندی و ناردنا داخوازیێ</h2>
+        <p id="contactSub">ژمارەیا مە: 07504094862 — دەمێ کارکرنێ: 10:00 سپێدێ هەتا 1.00 شەڤ.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="inquiryForm">
+            <div class="form-grid">
+              <div>
+                <label for="nameInput" id="lblName">ناڤێ تە</label>
+                <input type="text" id="nameInput" required placeholder="ناڤێ خۆ بنڤیسە" />
+              </div>
+              <div>
+                <label for="phoneInput" id="lblUserPhone">ژمارەیا مۆبایلێ</label>
+                <input type="tel" id="phoneInput" required placeholder="0750..." />
+              </div>
+              <div>
+                <label for="modelSelect" id="lblModel">مۆدێل</label>
+                <select id="modelSelect">
+                  <option value="PS4 Fat">PS4 Fat</option>
+                  <option value="PS4 Slim">PS4 Slim</option>
+                  <option value="PS4 Pro">PS4 Pro</option>
+                  <option value="PS5">PS5 Disc / Digital / Slim / Pro</option>
+                  <option value="Office">نڤیسینگەه / گشتی</option>
+                </select>
+              </div>
+              <div>
+                <label for="modeSelect" id="lblMode">شێواز</label>
+                <select id="modeSelect">
+                  <option value="Offline">Offline</option>
+                  <option value="Online">Online</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="msgInput" id="lblMsg">تێبینی یان پرسیار</label>
+                <textarea id="msgInput" rows="3" placeholder="ڤێرژنا فێرموێرێ یان داخوازیا خۆ ل ڤێرە بنڤیسە..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" id="submitBtn">هنارتنا داخوازیێ</button>
+              <a href="https://wa.me/9647504094862" target="_blank" rel="noopener" class="btn btn-wa" id="formWaBtn">هنارتن ب واتسئەپ</a>
+            </div>
+            <div class="toast" id="formToast"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;" id="officeInfoTitle">زانیاریێن نڤیسینگەهێ</h3>
+          <div class="info-list">
+            <div class="info-row">
+              <div>
+                <div class="info-label" id="cLblName">ناڤێ نڤیسینگەهێ</div>
+                <div class="info-val">نڤیسینگەها هەڤاڵ — Haval Office</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div>
+                <div class="info-label" id="cLblHours">دەمێ ڤەکرنێ</div>
+                <div class="info-val">10:00 سپێدێ هەتا 1.00 شەڤ</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div>
+                <div class="info-label" id="cLblTel">پەیوەندی و واتسئەپ</div>
+                <div class="info-val" dir="ltr">07504094862</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div>
+                <div class="info-label" id="cLblCity">جهـ</div>
+                <div class="info-val" id="cCityVal">زاخۆ، کوردستان</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div id="footerCopy">© نڤیسینگەها هەڤاڵ — زاخۆ</div>
+      <div id="footerHours">دەمێ ڤەکرنێ: 10:00 سپێدێ هەتا 1.00 شەڤ • 07504094862</div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      ku: {
+        dir: 'rtl',
+        lang: 'ku',
+        brandTitle: 'نڤیسینگەها هەڤاڵ',
+        brandSub: 'زاخۆ • خزمەتگوزاریێن نڤیسینگەهێ و کۆنسۆلان',
+        navModels: 'مۆدێل',
+        navFw: 'پشکنینا فێرموێر',
+        navWork: 'شێوازێ کارکرنێ',
+        navSrv: 'خزمەتگوزاری',
+        navContact: 'پەیوەندی',
+        heroEyebrow: 'نڤیسینگەها هەڤاڵ — زاخۆ',
+        heroTitle: 'خزمەتگوزاریێن نڤیسینگەهێ و پلەیستەیشن ب شێوازەکێ خێرا و باوەڕپێکری',
+        heroLead: 'پشتگیری بۆ مۆدێلێن PS4 و PS5، پشکنینا ڤێرژنا فێرموێرێ، کارکرنا ب شێوازێ Online و Offline، و خزمەتگوزاریێن گشتی یێن نڤیسینگەهێ ل زاخۆ.',
+        heroBtnFw: 'پشکنینا فێرموێرێ',
+        heroBtnCall: 'پەیوەندی: 07504094862',
+        heroBtnWa: 'واتسئەپ',
+        hoursLabel: 'دەمێ ڤەکرنێ:',
+        hoursText: '10:00 سپێدێ هەتا 1.00 شەڤ',
+        openText: 'نۆکە ڤەکری یە',
+        closedText: 'نۆکە گرتی یە',
+        quickTitle: 'زانیاریێن خێرا یێن پەیوەندیێ',
+        quickSub: 'دشێی ژمارەیا کۆرەکێ کۆپی بکەی یان ڕاستەوخۆ پەیوەندیێ بکەی.',
+        lblPhone: 'مۆبایل (کۆرەک)',
+        copyBtn: 'کۆپی بکە',
+        copiedBtn: 'هاتە کۆپیکرن ✓',
+        lblHours: 'دەمژمێرێن کاری',
+        quickHours: '10:00 سپێدێ هەتا 1.00 شەڤ',
+        lblLoc: 'ناڤونیشان',
+        quickLoc: 'زاخۆ، هەرێما کوردستانێ',
+        quickBookBtn: 'ناردنا داخوازیێ',
+        modelsTitle: 'مۆدێلێن کۆنسۆلان',
+        modelsSub: 'پشتگیری بۆ زنجیرەیێن جودا یێن PS4 و PS5.',
+        m1Desc: 'چاککرن، خاوێنکرن، گۆڕینا مەعجونی، و چارەسەرکرنا کێشەیێن سیستەمی و یاریان.',
+        m2Desc: 'خزمەتگوزاریێن سوفتوێر و هاردوێر ب شێوازەکێ رێکخستی و خێرا.',
+        m3Desc: 'باشترکرنا ساردی و ئاستێ کارکرنێ ل ژێر فشارا یاریێن گران.',
+        m4Desc: 'پشتگیری بۆ هەمی مۆدێلێن PS5 ب رێنمایێن دروست و پاراستنا ئامێری.',
+        fwTitle: 'پشکنینا ڤێرژنا فێرموێرێ',
+        fwSub: 'ڤێرژنا ئامێرێ خۆ هەلبژێرە دا بزان کا چ بژاردە و هاریکاری بۆ تە هەنە.',
+        fwAskBtn: 'داخوازیا پشکنینێ ل نڤیسینگەهێ',
+        workTitle: 'شێوازێ کارکرنێ: Online و Offline',
+        workSub: 'هەردوو رێکێن ئۆنلاین و ئۆفلاین ل گۆرەی جۆرێ کار و ڤێرژنا سیستەمی دهێنە رێکخستن.',
+        onlineDesc: 'بۆ کاروبارێن پەیوەندیدار ب ئینتەرنێتێ، ئەپدەیتکرن، رێکخستنا هەژماران و پشکنینا راستەوخۆ ل نڤیسینگەهێ.',
+        offlineDesc: 'بۆ ئامێر و سیستەمێن کو پێدڤی ب کارکرنا بێ ئینتەرنێت یان فایلێن ناوخۆیی هەنە ب پاراستنا جێگیرییا ئامێری.',
+        srvTitle: 'خزمەتگوزاریێن نڤیسینگەهێ و کۆنسۆلان',
+        srvSub: 'خزمەتگوزاریێن رۆژانە ب شێوازەکێ خێرا و بێ ئالۆزی.',
+        s1Title: 'پشکنینا فێرموێر و سیستەمی',
+        s1Desc: 'دیتنا ڤێرژنا دروست و هەلبژارتنا رێکا گونجاو بۆ ئامێرێ تە.',
+        s2Title: 'دانان و رێکخستنا یاری و فایلان',
+        s2Desc: 'رێکخستنا یاری، ئەپ و فایلان ب شێوازەکێ رێکوپێک و سەقامگیر.',
+        s3Title: 'خاوێنکرن و چاڤدێرییا ئامێری',
+        s3Desc: 'پاراستنا ئامێری ژ گەرمییا زێدە و تۆزی دا تەمەنێ ئامێری درێژتر ببیت.',
+        s4Title: 'راوێژکاری و پشتگیرییا نڤیسینگەهێ',
+        s4Desc: 'بەرسڤدانا پرسیاران و هاریکاریکرنا کڕیاران ب شێوازەکێ راستەوخۆ ل زاخۆ.',
+        contactTitle: 'پەیوەندی و ناردنا داخوازیێ',
+        contactSub: 'ژمارەیا مە: 07504094862 — دەمێ کارکرنێ: 10:00 سپێدێ هەتا 1.00 شەڤ.',
+        lblName: 'ناڤێ تە',
+        lblUserPhone: 'ژمارەیا مۆبایلێ',
+        lblModel: 'مۆدێل',
+        lblMode: 'شێواز',
+        lblMsg: 'تێبینی یان پرسیار',
+        submitBtn: 'هنارتنا داخوازیێ',
+        formWaBtn: 'هنارتن ب واتسئەپ',
+        officeInfoTitle: 'زانیاریێن نڤیسینگەهێ',
+        cLblName: 'ناڤێ نڤیسینگەهێ',
+        cLblHours: 'دەمێ ڤەکرنێ',
+        cLblTel: 'پەیوەندی و واتسئەپ',
+        cLblCity: 'جهـ',
+        cCityVal: 'زاخۆ، کوردستان',
+        footerCopy: '© نڤیسینگەها هەڤاڵ — زاخۆ',
+        footerHours: 'دەمێ ڤەکرنێ: 10:00 سپێدێ هەتا 1.00 شەڤ • 07504094862',
+        toastText: 'داخوازییا تە ب سەرکەفتی هاتە تۆمارکرن؛ دشێی ب واتسئەپی ژی راستەوخۆ بنێری.'
+      },
+      en: {
+        dir: 'ltr',
+        lang: 'en',
+        brandTitle: 'Haval Office',
+        brandSub: 'Zakho • Office & PlayStation Services',
+        navModels: 'Models',
+        navFw: 'Firmware Check',
+        navWork: 'Online & Offline',
+        navSrv: 'Services',
+        navContact: 'Contact',
+        heroEyebrow: 'Haval Office — Zakho',
+        heroTitle: 'Reliable Office & PlayStation Services in Zakho',
+        heroLead: 'Support for PS4 and PS5 models, firmware version checking, Online and Offline workflows, and daily office services.',
+        heroBtnFw: 'Check Firmware',
+        heroBtnCall: 'Call: 07504094862',
+        heroBtnWa: 'WhatsApp',
+        hoursLabel: 'Opening Hours:',
+        hoursText: '10:00 AM to 1:00 AM',
+        openText: 'Open Now',
+        closedText: 'Closed Now',
+        quickTitle: 'Quick Contact Info',
+        quickSub: 'Copy the Korek number or reach out directly.',
+        lblPhone: 'Phone (Korek)',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied ✓',
+        lblHours: 'Working Hours',
+        quickHours: '10:00 AM to 1:00 AM',
+        lblLoc: 'Location',
+        quickLoc: 'Zakho, Kurdistan Region',
+        quickBookBtn: 'Send Inquiry',
+        modelsTitle: 'Supported Console Models',
+        modelsSub: 'Coverage across PS4 and PS5 lineup.',
+        m1Desc: 'Maintenance, thermal care, cleaning, and system or game troubleshooting.',
+        m2Desc: 'Structured software and hardware support with fast turnaround.',
+        m3Desc: 'Cooling and performance care under heavy gaming loads.',
+        m4Desc: 'Support across PS5 variants with safe handling and diagnostics.',
+        fwTitle: 'Firmware Version Checker',
+        fwSub: 'Select your firmware to view available support and guidance.',
+        fwAskBtn: 'Ask at Haval Office',
+        workTitle: 'Workflow: Online & Offline',
+        workSub: 'Both Online and Offline options tailored to your setup and needs.',
+        onlineDesc: 'For internet-connected tasks, updates, account setup, and live diagnostics.',
+        offlineDesc: 'For local setups and non-internet workflows with safe system handling.',
+        srvTitle: 'Office & Console Services',
+        srvSub: 'Practical everyday services in Zakho.',
+        s1Title: 'Firmware & System Check',
+        s1Desc: 'Identify your current firmware and choose the right path.',
+        s2Title: 'Games & File Setup',
+        s2Desc: 'Clean organization and installation of games, apps, and files.',
+        s3Title: 'Cleaning & Maintenance',
+        s3Desc: 'Dust removal and thermal maintenance for smoother operation.',
+        s4Title: 'Consultation & Office Support',
+        s4Desc: 'Direct answers and customer support at Haval Office in Zakho.',
+        contactTitle: 'Contact & Inquiry',
+        contactSub: 'Phone: 07504094862 — Open 10:00 AM to 1:00 AM.',
+        lblName: 'Your Name',
+        lblUserPhone: 'Phone Number',
+        lblModel: 'Model',
+        lblMode: 'Mode',
+        lblMsg: 'Notes or Question',
+        submitBtn: 'Submit Inquiry',
+        formWaBtn: 'Send on WhatsApp',
+        officeInfoTitle: 'Office Details',
+        cLblName: 'Office Name',
+        cLblHours: 'Opening Hours',
+        cLblTel: 'Phone & WhatsApp',
+        cLblCity: 'Location',
+        cCityVal: 'Zakho, Kurdistan',
+        footerCopy: '© Haval Office — Zakho',
+        footerHours: 'Open: 10:00 AM to 1:00 AM • 07504094862',
+        toastText: 'Your inquiry has been prepared; you can also send it directly on WhatsApp.'
+      },
+      ar: {
+        dir: 'rtl',
+        lang: 'ar',
+        brandTitle: 'مكتب هافال',
+        brandSub: 'زاخو • خدمات المكتب والبلايستيشن',
+        navModels: 'الموديلات',
+        navFw: 'فحص الفيرموير',
+        navWork: 'أونلاين وأوفلاين',
+        navSrv: 'الخدمات',
+        navContact: 'تواصل معنا',
+        heroEyebrow: 'مكتب هافال — زاخو',
+        heroTitle: 'خدمات المكتب والبلايستيشن بسرعة وموثوقية في زاخو',
+        heroLead: 'دعم لموديلات PS4 وPS5، فحص إصدار الفيرموير، العمل بنظام Online وOffline، وخدمات المكتب اليومية.',
+        heroBtnFw: 'فحص الفيرموير',
+        heroBtnCall: 'اتصال: 07504094862',
+        heroBtnWa: 'واتساب',
+        hoursLabel: 'أوقات الدوام:',
+        hoursText: '10:00 صباحاً حتى 1.00 ليلاً',
+        openText: 'مفتوح الآن',
+        closedText: 'مغلق الآن',
+        quickTitle: 'معلومات التواصل السريعة',
+        quickSub: 'يمكنك نسخ رقم كورك أو التواصل مباشرة.',
+        lblPhone: 'الهاتف (كورك)',
+        copyBtn: 'نسخ',
+        copiedBtn: 'تم النسخ ✓',
+        lblHours: 'ساعات العمل',
+        quickHours: '10:00 صباحاً حتى 1.00 ليلاً',
+        lblLoc: 'العنوان',
+        quickLoc: 'زاخو، إقليم كردستان',
+        quickBookBtn: 'إرسال طلب',
+        modelsTitle: 'موديلات الأجهزة',
+        modelsSub: 'دعم لمختلف إصدارات PS4 وPS5.',
+        m1Desc: 'صيانة وتنظيف ومعالجة مشاكل النظام والألعاب.',
+        m2Desc: 'دعم برمجي ومكتبي منظم وسريع.',
+        m3Desc: 'تحسين التبريد والأداء تحت الضغط العالي.',
+        m4Desc: 'دعم لمختلف نسخ PS5 مع الحفاظ على سلامة الجهاز.',
+        fwTitle: 'فحص إصدار الفيرموير',
+        fwSub: 'اختر الفيرموير لمعرفة الخيارات المتاحة.',
+        fwAskBtn: 'استفسر في مكتب هافال',
+        workTitle: 'آلية العمل: Online و Offline',
+        workSub: 'توفير خيارات Online وOffline بحسب طبيعة الطلب.',
+        onlineDesc: 'للمهام المرتبطة بالإنترنت والتحديثات وإعداد الحسابات.',
+        offlineDesc: 'للمهام المحلية والعمل بدون إنترنت باستقرار عالٍ.',
+        srvTitle: 'خدمات المكتب والأجهزة',
+        srvSub: 'خدمات يومية مباشرة في زاخو.',
+        s1Title: 'فحص الفيرموير والنظام',
+        s1Desc: 'تحديد الإصدار الحالي واختيار المسار الأنسب.',
+        s2Title: 'تنظيم الألعاب والملفات',
+        s2Desc: 'ترتيب وتجهيز الألعاب والملفات بشكل منظم.',
+        s3Title: 'التنظيف والصيانة',
+        s3Desc: 'إزالة الغبار والعناية بالحرارة لإطالة عمر الجهاز.',
+        s4Title: 'الاستشارة والدعم المكتبي',
+        s4Desc: 'إجابات مباشرة وخدمة زبائن في مكتب هافال بزاخو.',
+        contactTitle: 'التواصل وإرسال طلب',
+        contactSub: 'الهاتف: 07504094862 — الدوام: 10:00 صباحاً حتى 1.00 ليلاً.',
+        lblName: 'الاسم',
+        lblUserPhone: 'رقم الهاتف',
+        lblModel: 'الموديل',
+        lblMode: 'النمط',
+        lblMsg: 'ملاحظات أو استفسار',
+        submitBtn: 'إرسال الطلب',
+        formWaBtn: 'إرسال عبر واتساب',
+        officeInfoTitle: 'معلومات المكتب',
+        cLblName: 'اسم المكتب',
+        cLblHours: 'أوقات الدوام',
+        cLblTel: 'الهاتف والواتساب',
+        cLblCity: 'الموقع',
+        cCityVal: 'زاخو، كردستان',
+        footerCopy: '© مكتب هافال — زاخو',
+        footerHours: 'الدوام: 10:00 صباحاً حتى 1.00 ليلاً • 07504094862',
+        toastText: 'تم تجهيز طلبك؛ يمكنك إرساله أيضاً عبر واتساب مباشرة.'
+      }
+    };
+
+    const fwData = {
+      ku: {
+        '5.05': ['فێرموێر 5.05', 'ئێک ژ ڤێرژنێن ناسیار یێن PS4 یە؛ رێکێن جێگیر هەنە ب شێوازێ پێدڤی ل سەر ئامێری.'],
+        '6.72': ['فێرموێر 6.72', 'پشتگیری بۆ مۆدێلێن PS4 یێن ب ڤێ ڤێرژنێ دهێنە پشکنین و رێکخستن.'],
+        '7.02': ['فێرموێر 7.02', 'پشکنینا ڤێرژنێ و هەلبژارتنا رێکا گونجاو ل گۆرەی جۆرێ سیستەمی.'],
+        '7.55': ['فێرموێر 7.55', 'رێکخستن و پشکنینا ئامێرێن PS4 ب ڤێرژنا 7.55 ب شێوازەکێ رێکوپێک.'],
+        '9.00': ['فێرموێر 9.00', 'ئێک ژ ڤێرژنێن زۆر بەربەلاڤ یێن PS4 یە ب بژاردەیێن جودا یێن Offline و رێکخستنێ.'],
+        '11.00': ['فێرموێر 11.00', 'پشتگیری و پشکنین بۆ ئامێرێن ب ڤێرژنا 11.00 ل گۆرەی کەلوپەل و رێکخستنا پێدڤی.'],
+        'ps5': ['PS5 Firmwares', 'پشکنینا حالەتی و خزمەتگوزاریێن گشتی و یاری و رێکخستنێ بۆ مۆدێلێن PS5.'],
+        'other': ['All Other FWs', 'هەکە ڤێرژنا ئامێرێ تە د ڤان بژاردەیان دا نەبوو، ژمارەیا فێرموێرێ بنێرە دا پشکنینێ بۆ بکەین.']
+      },
+      en: {
+        '5.05': ['Firmware 5.05', 'Well-known PS4 firmware with established setup options depending on console status.'],
+        '6.72': ['Firmware 6.72', 'Checked and handled according to PS4 system state and requirements.'],
+        '7.02': ['Firmware 7.02', 'Firmware inspection and option guidance matched to your console.'],
+        '7.55': ['Firmware 7.55', 'Structured inspection and setup support for PS4 on 7.55.'],
+        '9.00': ['Firmware 9.00', 'Popular PS4 firmware with flexible setup and offline options.'],
+        '11.00': ['Firmware 11.00', 'Inspection and support for PS4 consoles running 11.00.'],
+        'ps5': ['PS5 Firmwares', 'General console care, setup, and support across PS5 editions.'],
+        'other': ['All Other FWs', 'If your firmware is not listed above, share your exact version for a check.']
+      },
+      ar: {
+        '5.05': ['فيرموير 5.05', 'إصدار معروف لجهاز PS4 مع خيارات منظمة بحسب حالة الجهاز.'],
+        '6.72': ['فيرموير 6.72', 'فحص وتنظيم الخيارات بحسب نظام الجهاز.'],
+        '7.02': ['فيرموير 7.02', 'فحص الإصدار وتوضيح الخيارات المناسبة للجهاز.'],
+        '7.55': ['فيرموير 7.55', 'دعم وفحص لأجهزة PS4 بإصدار 7.55.'],
+        '9.00': ['فيرموير 9.00', 'إصدار شائع لجهاز PS4 مع خيارات إعداد وأوفلاين مناسبة.'],
+        '11.00': ['فيرموير 11.00', 'فحص ودعم لأجهزة PS4 بإصدار 11.00.'],
+        'ps5': ['PS5 Firmwares', 'خدمات وفحص لموديلات PS5 بمختلف نسخها.'],
+        'other': ['All Other FWs', 'إذا كان إصدار جهازك غير مذكور هنا، أرسل رقم الفيرموير لفحصه.']
+      }
+    };
+
+    let currentLang = 'ku';
+    let currentFw = '5.05';
+
+    function renderFw() {
+      const item = fwData[currentLang][currentFw] || fwData[currentLang]['other'];
+      document.getElementById('fwResultTitle').textContent = item[0];
+      document.getElementById('fwResultDesc').textContent = item[1];
+    }
+
+    function updateOpenStatus() {
+      // Open daily 10:00 AM (10*60 = 600) to 1:00 AM next day (25*60 = 1500)
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const isOpen = mins >= 600 || mins < 60;
+      const badge = document.getElementById('liveBadge');
+      const text = document.getElementById('liveText');
+      const dict = i18n[currentLang];
+
+      badge.classList.toggle('open', isOpen);
+      badge.classList.toggle('closed', !isOpen);
+      text.textContent = isOpen ? dict.openText : dict.closedText;
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+      document.documentElement.lang = dict.lang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      Object.keys(dict).forEach(key => {
+        const el = document.getElementById(key);
+        if (el) el.textContent = dict[key];
+      });
+
+      renderFw();
+      updateOpenStatus();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll('.fw-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.fw-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFw = chip.dataset.fw;
+        renderFw();
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('07504094862');
+      } catch (_) {}
+      const btn = document.getElementById('copyBtn');
+      const orig = i18n[currentLang].copyBtn;
+      btn.textContent = i18n[currentLang].copiedBtn;
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const toast = document.getElementById('formToast');
+      toast.textContent = i18n[currentLang].toastText;
+      toast.style.display = 'block';
+    });
+
+    applyLang('ku');
+    setInterval(updateOpenStatus, 60000);
+  </script>
+</body>
+</html>
