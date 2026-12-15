@@ -1,120 +1,122 @@
+
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نڤیسینگەها هەڤاڵ</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: linear-gradient(160deg, #1b4fc4 0%, #0b2463 60%, #061233 100%);
-      color: #fff;
-      font-family: Tahoma, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      letter-spacing: normal;
-    }
-    .card {
-      width: 100%;
-      max-width: 500px;
-      background: rgba(7, 22, 62, 0.9);
-      border: 2px solid #5d9aff;
-      border-radius: 14px;
-      padding: 20px 16px;
-      text-align: center;
-    }
-    .name { font-size: 23px; font-weight: bold; margin-bottom: 8px; }
-    .phone {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(138, 185, 255, 0.45);
-      color: #ffd64f;
-      font-size: 18px;
-      font-weight: bold;
-      padding: 6px 14px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      direction: ltr;
-    }
-    .fw-badge {
-      background: rgba(15, 45, 115, 0.85);
-      border: 1px solid #75b0ff;
-      border-radius: 9px;
-      padding: 8px 12px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      color: #cfe4ff;
-    }
-    .fw-value {
-      display: block;
-      margin-top: 3px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #5dff9e;
-      direction: ltr;
-    }
-    .box {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-    .ltr { direction: ltr; unicode-bidi: isolate; font-weight: bold; }
-    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      text-decoration: none;
-      color: #fff;
-      font-size: 14px;
-      font-weight: bold;
-      padding: 9px 16px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .wa { background: #1ea34a; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نڤیسینگەها هەڤاڵ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:linear-gradient(145deg,#06152d,#07509a,#020817);color:white;font-family:Tahoma,Arial}
+main{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 5px}
+.logo{font-size:42px}
+h1{font-size:27px;margin:8px}
+p{line-height:2;color:#c5ddfa}
+.panel{background:#091d3b;border:1px solid #2879c9;border-radius:17px;padding:18px;margin:14px 0}
+h2{color:#72bdff;font-size:20px}
+.tabs,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{border:0;border-radius:10px;padding:13px;color:white;background:#0875cf;font-size:15px;font-weight:bold;cursor:pointer}
+.tabs button{background:#174b83}
+.tabs button.active{background:#087de0}
+.item{background:#102d53;border:1px solid #28588d;border-radius:12px;padding:15px;text-align:center}
+.item b{display:block;margin-bottom:10px}
+.item button{width:100%;margin-top:10px}
+#detail{display:none}
+.back{background:#405c7c;margin-bottom:12px}
+.whatsapp{display:inline-block;background:#159e50;padding:12px 18px;border-radius:10px;color:white;text-decoration:none;margin-top:12px}
+footer{text-align:center;color:#9db8d7;font-size:12px;padding:20px}
+@media(max-width:400px){h1{font-size:22px}.item{padding:11px 7px}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="name">نڤیسینگەها هەڤاڵ</div>
-    <div class="phone">07504094862</div>
+<main>
+<header>
+<div class="logo">🎮</div>
+<h1>نڤیسینگەها هەڤاڵ</h1>
+<p>ب خێرهاتی بۆ ناڤەندا خزمەتگوزاریێن PlayStation</p>
+</header>
 
-    <div class="fw-badge">
-      فێرژنا کۆنسۆڵێ (Auto):
-      <span class="fw-value" id="fwStatus">چاڤەڕێ بە...</span>
-    </div>
+<section class="panel">
+<h2>کۆنسۆلێ خۆ هەلبژێرە</h2>
+<div class="tabs">
+<button id="b4" class="active" onclick="showConsole('ps4')">PlayStation 4</button>
+<button id="b5" onclick="showConsole('ps5')">PlayStation 5</button>
+</div>
+</section>
 
-    <div class="box">
-      بۆ داگرتن و دانانا یاریێن <span class="ltr">Joker</span> و یاریێن کۆنسۆڵێ و خزمەتگوزارییێن پەیوەندیدار، پەیوەندی ب <span class="ltr">07504094862</span> بکە.
-    </div>
+<section class="panel" id="home">
+<h2 id="heading">خزمەتگوزاریێن PS4</h2>
+<div class="grid" id="services"></div>
+</section>
 
-    <div class="btns">
-      <a class="btn wa" href="https://wa.me/9647504094862" target="_blank" rel="noopener">واتسئەپ</a>
-      <a class="btn" href="tel:07504094862">پەیوەندی</a>
-    </div>
-  </div>
+<section class="panel" id="detail">
+<button class="back" onclick="goBack()">↩ زڤڕین</button>
+<h2 id="detailTitle"></h2>
+<p id="detailText"></p>
+<p>بۆ زانیاریێن زیاتر و داواکرنا خزمەتگوزاریێ، پەیوەندیێ ب مە بکە.</p>
+<a class="whatsapp" href="https://wa.me/9647504094862">پەیوەندی ب واتسئەپێ</a>
+</section>
 
-  <script>
-    (function detectConsoleFW() {
-      var ua = navigator.userAgent || "";
-      var el = document.getElementById("fwStatus");
-      var ps4Match = ua.match(/PlayStation 4\/([0-9.]+)/i) || ua.match(/PlayStation 4 ([0-9.]+)/i);
-      var ps5Match = ua.match(/PlayStation 5\/([0-9.]+)/i) || ua.match(/PlayStation 5 ([0-9.]+)/i);
+<section class="panel">
+<h2>پەیوەندی</h2>
+<p style="direction:ltr">07504094862</p>
+<a class="whatsapp" href="https://wa.me/9647504094862">واتسئەپ</a>
+</section>
 
-      if (ps5Match) {
-        el.textContent = "PS5 • FW " + ps5Match[1] + " (Auto)";
-      } else if (ps4Match) {
-        el.textContent = "PS4 • FW " + ps4Match[1] + " (Auto)";
-      } else if (/PlayStation/i.test(ua)) {
-        el.textContent = "PlayStation Detected (Auto)";
-      } else {
-        el.textContent = "Auto Ready (PS4 / PS5)";
-      }
-    })();
-  </script>
+<footer>نڤیسینگەها هەڤاڵ © 2026</footer>
+</main>
+
+<script>
+const data={
+ps4:[
+["🔓","Jailbreak","زانیاری و یارمەتییا Jailbreak بۆ PS4."],
+["🟢","GoldHEN","زانیاری و یارمەتییا GoldHEN."],
+["⚙️","Payloads","زانیاری دەربارەی Payloads."],
+["🧰","Tools","ئامرازێن تایبەت بۆ PS4."],
+["🎮","Homebrew","بەرنامە و ئامرازێن Homebrew."],
+["📋","Firmware","زانیاری دەربارەی فێرژنێن PS4."]
+],
+ps5:[
+["🔓","Jailbreak","زانیاری و یارمەتییا Jailbreak بۆ PS5."],
+["⚙️","Payloads","زانیاری دەربارەی Payloads."],
+["🧰","Tools","ئامرازێن تایبەت بۆ PS5."],
+["🎮","Homebrew","بەرنامە و ئامرازێن Homebrew."],
+["📋","Firmware","زانیاری دەربارەی فێرژنێن PS5."],
+["💿","Games","زانیاری و یارمەتییا یارییان."]
+]
+};
+
+let current="ps4";
+
+function showConsole(type){
+current=type;
+document.getElementById("b4").classList.toggle("active",type==="ps4");
+document.getElementById("b5").classList.toggle("active",type==="ps5");
+document.getElementById("heading").textContent="خزمەتگوزاریێن "+type.toUpperCase();
+document.getElementById("home").style.display="block";
+document.getElementById("detail").style.display="none";
+
+document.getElementById("services").innerHTML=data[type].map((item,i)=>`
+<div class="item">
+<b>${item[0]} ${item[1]}</b>
+<button onclick="openDetail(${i})">ڤەکە</button>
+</div>`).join("");
+}
+
+function openDetail(i){
+const item=data[current][i];
+document.getElementById("detailTitle").textContent=item[0]+" "+item[1];
+document.getElementById("detailText").textContent=item[2];
+document.getElementById("home").style.display="none";
+document.getElementById("detail").style.display="block";
+}
+
+function goBack(){
+document.getElementById("detail").style.display="none";
+document.getElementById("home").style.display="block";
+}
+showConsole("ps4");
+</script>
 </body>
 </html>
