@@ -1,113 +1,95 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>نڤیسینگەها هەڤاڵ | PS4 & PS5</title>
+<title>نڤیسینگەها هەڤاڵ</title>
 <style>
-:root{--bg:#071426;--panel:#10233c;--panel2:#142c49;--line:#294563;--txt:#f3f7ff;--muted:#a9bad0;--blue:#38bdf8;--cyan:#67e8f9;--green:#34d399}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#123458 0,#071426 55%);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-.wrap{width:min(1080px,92%);margin:auto}.hero{text-align:center;padding:38px 0 24px}.logo{display:inline-grid;place-items:center;width:76px;height:76px;border:1px solid #4b759b;border-radius:22px;background:linear-gradient(145deg,#173d61,#0b1b30);font-size:30px;box-shadow:0 12px 35px #0005}.hero h1{font-size:clamp(27px,5vw,42px);margin:12px 0 2px}.hero p{margin:0;color:var(--muted)}.tag{display:inline-block;margin-top:13px;padding:4px 13px;border:1px solid #315678;border-radius:30px;color:#bcecff;font-size:13px}
-.tabs{display:flex;gap:10px;justify-content:center;margin:22px 0}.tab{border:1px solid var(--line);background:#0d2037;color:var(--txt);padding:10px 25px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}.tab.active{background:linear-gradient(120deg,#0284c7,#2563eb);border-color:transparent;box-shadow:0 7px 22px #0284c744}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-head h2{font-size:22px;margin:0}.hint{font-size:13px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}.service{background:linear-gradient(150deg,#142d49,#0d2036);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:right;min-height:155px;display:flex;flex-direction:column}.service .ico{font-size:26px}.service h3{margin:4px 0;font-size:18px}.service p{color:var(--muted);font-size:13px;margin:0 0 12px;flex:1}.service button,.primary,.secondary{border:0;border-radius:10px;padding:9px 13px;font-weight:bold;cursor:pointer;font-size:14px}.service button,.primary{background:linear-gradient(110deg,#0ea5e9,#2563eb);color:white}.secondary{background:#193653;color:#d8efff;border:1px solid #355675}
-.panel{display:none;background:#10243c;border:1px solid var(--line);border-radius:17px;padding:19px;margin:18px 0}.panel.show{display:block}.panel h3{margin:0 0 8px}.panel p{color:#d2deec;margin:7px 0}.panel ul{padding-right:22px;color:#d2deec}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
-.checker{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.checker input{flex:1;min-width:190px;background:#07182b;border:1px solid #355675;color:white;border-radius:10px;padding:11px;font-size:15px;direction:ltr;text-align:left}.result{margin-top:10px;color:var(--cyan);font-size:14px}
-.contact{margin:26px 0 20px;padding:22px;text-align:center;border:1px solid #315678;border-radius:18px;background:linear-gradient(135deg,#102c49,#0b1d32)}.contact h2{margin:0 0 4px}.contact p{color:var(--muted);margin:0 0 13px}.contact .actions{justify-content:center}.phone{direction:ltr;display:inline-block;color:#c8f2ff;text-decoration:none;margin-top:7px}
-footer{text-align:center;color:#8196ad;font-size:12px;padding:10px 0 25px}
-.notice{border-right:3px solid #fbbf24;background:#2b281c;color:#f8e7b5;padding:10px 13px;border-radius:8px;font-size:13px;margin-top:12px}
-@media(max-width:520px){.hero{padding-top:25px}.tab{flex:1;padding:9px 10px}.section-head{align-items:flex-start;flex-direction:column}.service{min-height:140px}}
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#f4f8ff;font-family:Arial,Tahoma,sans-serif;font-size:19px;line-height:1.8}
+main{width:94%;max-width:1050px;margin:auto}
+header{text-align:center;padding:25px 8px 18px;background:#102c4b;border-bottom:3px solid #26bde8}
+h1{font-size:34px;margin:0;color:#fff}
+header p{margin:4px 0;color:#d7eaff;font-size:20px}
+nav{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px 0}
+nav a,.service a,.contact a{display:inline-block;text-decoration:none;text-align:center;font-weight:bold;border-radius:9px;padding:12px 18px}
+nav a{background:#087eae;color:white;min-width:180px;border:2px solid #5bd7f3}
+h2{font-size:27px;color:#65dcff;border-bottom:2px solid #315578;padding-bottom:7px;margin:25px 0 12px}
+h3{font-size:23px;margin:4px 0;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service{background:#102945;border:2px solid #315578;border-radius:12px;padding:15px}
+.service p{margin:5px 0 12px;color:#d5e3f3;font-size:17px}
+.service a{background:#00a9cf;color:#001b2c;width:100%;padding:10px}
+.details{background:#0c2037;border:1px solid #426485;border-radius:12px;padding:15px;margin:15px 0}
+.details p{margin:4px 0;color:#e1ebf7}
+.contact{margin:28px 0;padding:20px;text-align:center;background:#102c4b;border:2px solid #315578;border-radius:14px}
+.contact a{margin:5px;background:#00a9cf;color:#001b2c}
+.contact a.call{background:#d7eaff;color:#08203a}
+small{color:#a9c0d8}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:29px}body{font-size:18px}nav a{width:100%}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="hero">
-  <div class="logo">🎮</div>
-  <h1>نڤیسینگەها هەڤاڵ</h1>
-  <p>خزمەتگوزاریێن PlayStation 4 و PlayStation 5</p>
-  <span class="tag">ب خۆشەویستی بۆ هەڤالێن یاریزان</span>
+<header>
+<h1>نڤیسینگەها هەڤاڵ</h1>
+<p>خزمەتگوزاریێن PlayStation 4 و PlayStation 5</p>
 </header>
-
-<nav class="tabs" aria-label="هەلبژارتنا ئامێرێ">
-  <button class="tab active" id="ps4Tab" type="button" onclick="switchConsole('ps4')">PlayStation 4</button>
-  <button class="tab" id="ps5Tab" type="button" onclick="switchConsole('ps5')">PlayStation 5</button>
+<main>
+<nav>
+<a href="#ps4">بەشێ PlayStation 4</a>
+<a href="#ps5">بەشێ PlayStation 5</a>
 </nav>
 
-<main>
-  <div class="section-head">
-    <h2 id="consoleTitle">خزمەتگوزاریێن PS4</h2>
-    <span class="hint">ل سەر هەر خزمەتەکێ بکە بۆ زانیاریێن زیاتر</span>
-  </div>
-
-  <section class="grid" id="services">
-    <article class="service"><div class="ico">🔓</div><h3>Jailbreak</h3><p>زانیاری و ڕێنماییێن گشتی دەربارەی Jailbreak.</p><button onclick="showService('jailbreak')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">🟡</div><h3>GoldHEN</h3><p>زانیاری دەربارەی GoldHEN و مەرجێن گونجاندنێ.</p><button onclick="showService('goldhen')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">⚡</div><h3>Payloads</h3><p>زانیاری دەربارەی Payload و چەوانیا بەکارهێنانێ.</p><button onclick="showService('payloads')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">🧰</div><h3>Tools</h3><p>ئامراز و بەرنامەیێن پەیوەندیدار ب PlayStation.</p><button onclick="showService('tools')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">🏠</div><h3>Homebrew</h3><p>زانیاری دەربارەی بەرنامەیێن Homebrew.</p><button onclick="showService('homebrew')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">💿</div><h3>Firmware</h3><p>پشکنینا شێوازێ نڤیسینا ژمارا Firmware.</p><button onclick="showService('firmware')">ڤەکرنا خزمەتێ</button></article>
-    <article class="service"><div class="ico">🎮</div><h3>Games</h3><p>پرسیار و داخوازی دەربارەی یاریان.</p><button onclick="showService('games')">ڤەکرنا خزمەتێ</button></article>
-  </section>
-
-  <section class="panel" id="detailPanel" aria-live="polite">
-    <h3 id="detailTitle">زانیاری</h3>
-    <div id="detailText"></div>
-    <div class="actions"><button class="primary" onclick="contactService()">پەیوەندی بۆ ئەڤێ خزمەتێ</button><button class="secondary" onclick="closePanel()">داخستن</button></div>
-  </section>
-
-  <section class="contact">
-    <h2>پەیوەندیێ ب مە بکە</h2>
-    <p>بۆ پرسیار، نرخ و زانیاریێن زیاتر پەیوەندیێ ب مە بکە.</p>
-    <div class="actions">
-      <a href="https://wa.me/9647504094862" target="_blank" rel="noopener"><button class="primary" type="button">WhatsApp</button></a>
-      <a href="tel:07504094862"><button class="secondary" type="button">تەلەفون بکە</button></a>
-    </div>
-    <a class="phone" href="tel:07504094862">0750 409 4862</a>
-  </section>
-</main>
-<footer>© نڤیسینگەها هەڤاڵ</footer>
+<section id="ps4">
+<h2>خزمەتگوزاریێن PlayStation 4</h2>
+<div class="grid">
+<div class="service"><h3>Jailbreak</h3><p>زانیاری و ڕێنمایی دەربارەی Jailbreak.</p><a href="#ps4-jailbreak">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>GoldHEN</h3><p>زانیاری دەربارەی GoldHEN و وەشانێن گونجاو.</p><a href="#ps4-goldhen">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Payloads</h3><p>زانیاری دەربارەی Payload و بەکارهێنانا وان.</p><a href="#ps4-payloads">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Tools</h3><p>ئامرازێن پەیوەندیدار ب PlayStation.</p><a href="#ps4-tools">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Homebrew</h3><p>بەرنامەیێن Homebrew و زانیاریێن وان.</p><a href="#ps4-homebrew">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Firmware</h3><p>زانیاری دەربارەی وەشانا سیستەمێ.</p><a href="#ps4-firmware">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Games</h3><p>پرسیار و داخوازی دەربارەی یاریان.</p><a href="#contact">داخوازی بکە</a></div>
 </div>
+<div class="details" id="ps4-jailbreak"><h3>Jailbreak — PS4</h3><p>گونجاندنا Jailbreak ب وەشانا Firmware ـێ ئامێرێ تە گرێدایە. ژمارا Firmware پێش هەر کارەکێ پشتڕاست بکە.</p></div>
+<div class="details" id="ps4-goldhen"><h3>GoldHEN — PS4</h3><p>GoldHEN تەنێ ل سەر وەشانێن پشتەڤانیکری کار دکەت. بۆ پشتڕاستکرنا گونجاندنێ پەیوەندیێ ب مە بکە.</p></div>
+<div class="details" id="ps4-payloads"><h3>Payloads — PS4</h3><p>Payload ـان بەپێی Firmware و جۆرێ ئامێرێ جیاوازی هەیە. فایلێ نەناسراو دانەمەزرێنە.</p></div>
+<div class="details" id="ps4-tools"><h3>Tools — PS4</h3><p>بۆ هەلبژارتنا ئامرازێ گونجاو، ژمارا Firmware ـێ خۆ بنێرە.</p></div>
+<div class="details" id="ps4-homebrew"><h3>Homebrew — PS4</h3><p>گونجاندنا بەرنامەیێن Homebrew ب وەشانا سیستەمێ گرێدایە.</p></div>
+<div class="details" id="ps4-firmware"><h3>Firmware — PS4</h3><p>ژمارا Firmware د ڕێکا Settings، پاشان System و System Information دەرکەڤیت.</p></div>
+</section>
 
-<script>
-let currentConsole = 'PS4';
-let currentService = '';
-const content = {
- jailbreak: {title:'Jailbreak', text:'<p>ل ڤێرێ دکاریت زانیاریێن گشتی دەربارەی Jailbreak و گونجاندنا وەشانا سیستەمێ وەربگری.</p><ul><li>وەشانا Firmware گرنگە.</li><li>هەمی وەشان لەگەل هەمی ڕێکخستنێن Jailbreak ناگونجەن.</li><li>پێش هەر کارەکێ، داتایێن خۆ پاراستنێ بکە.</li></ul>'},
- goldhen: {title:'GoldHEN', text:'<p>GoldHEN تەنێ ل سەر ئامێر و Firmware ـێن پشتەڤانیکری کار دکەت. بو دڵنیابوون ژ گونجاندنێ، ژمارا Firmware ـێ خۆ بۆ مە بنێرە.</p><div class="notice">ئەم دوگمەیە زانیاری ددەت؛ GoldHEN خۆکارانە ل سەر ئامێرێ تە داناناکەت.</div>'},
- payloads: {title:'Payloads', text:'<p>Payload بەپێی جۆرێ ئامێرێ و Firmware جیاوازە. پێش بەکارهێنان، سەرچاوە و گونجاندنا فایلێ پشتڕاست بکە.</p>'},
- tools: {title:'Tools', text:'<p>ئامرازێن PlayStation دڤێت ژ سەرچاوەیێن باوەری و بەپێی ئامێرێ تە هەلبژێردرێن. بۆ هەلبژارتنا ئامرازێ گونجاو پەیوەندیێ ب مە بکە.</p>'},
- homebrew: {title:'Homebrew', text:'<p>Homebrew بەرنامەیێن زیادەیە کو دکارن بەپێی ئامێر و وەشانا سیستەمێ جیاواز بن. پێش دانانێ گونجاندنا وەشانێ پشتڕاست بکە.</p>'},
- firmware: {title:'Firmware', text:'<p>ژمارا Firmware ـێ خۆ بنڤیسە بۆ پشکنینا شێوازێ نڤیسینێ. ئەڤ پشکنینە تەنێ شێوازێ ژمارێ دپشکنیت و گونجاندنا Jailbreak پشتڕاست ناکەت.</p><div class="checker"><input id="firmwareInput" type="text" placeholder="نموونە: 11.00" inputmode="decimal"><button class="primary" onclick="checkFirmware()">پشکنین</button></div><div class="result" id="firmwareResult"></div>'},
- games: {title:'Games', text:'<p>ناڤێ یاریێ و جۆرێ ئامێرێ خۆ بۆ مە بنێرە، دێ زانیاریێن پێدڤی دگەل تە پارڤەکەین.</p>'}
-};
-function switchConsole(type){
- currentConsole = type.toUpperCase();
- document.getElementById('ps4Tab').classList.toggle('active',type==='ps4');
- document.getElementById('ps5Tab').classList.toggle('active',type==='ps5');
- document.getElementById('consoleTitle').textContent = 'خزمەتگوزاریێن '+currentConsole;
- closePanel();
-}
-function showService(key){
- currentService = key;
- const item = content[key];
- document.getElementById('detailTitle').textContent = item.title+' — '+currentConsole;
- document.getElementById('detailText').innerHTML = item.text;
- document.getElementById('detailPanel').classList.add('show');
- document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function closePanel(){document.getElementById('detailPanel').classList.remove('show');currentService='';}
-function contactService(){
- const service = content[currentService]?.title || 'خزمەتگوزاری';
- const message = `سلاف، من پرسیارەکم هەیە دەربارەی ${service} بۆ ${currentConsole}.`;
- window.open('https://wa.me/9647504094862?text='+encodeURIComponent(message),'_blank','noopener');
-}
-function checkFirmware(){
- const value = document.getElementById('firmwareInput').value.trim();
- const result = document.getElementById('firmwareResult');
- if(!/^\d{1,2}(\.\d{1,2}){1,2}$/.test(value)){result.textContent='ژمارا Firmware ب شێوازەکێ دروست بنڤیسە، وەک 11.00.';return;}
- result.textContent='شێوازێ ژمارێ دروستە: '+value+'. ئەڤە تەنێ پشکنینا نڤیسینێیە؛ گونجاندنا ئامێرێ تە پشتڕاست ناکەت.';
-}
-</script>
+<section id="ps5">
+<h2>خزمەتگوزاریێن PlayStation 5</h2>
+<div class="grid">
+<div class="service"><h3>Jailbreak</h3><p>زانیاری و مەرجێن گشتی بۆ PS5.</p><a href="#ps5-jailbreak">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Payloads</h3><p>زانیاری دەربارەی Payload ـێن PS5.</p><a href="#ps5-payloads">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Tools</h3><p>ئامرازێن پەیوەندیدار ب PS5.</p><a href="#ps5-tools">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Homebrew</h3><p>زانیاری دەربارەی Homebrew بۆ PS5.</p><a href="#ps5-homebrew">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Firmware</h3><p>زانیاری دەربارەی وەشانا سیستەمێ PS5.</p><a href="#ps5-firmware">زانیاریێن زیاتر</a></div>
+<div class="service"><h3>Games</h3><p>پرسیار و داخوازی دەربارەی یاریان.</p><a href="#contact">داخوازی بکە</a></div>
+</div>
+<div class="details" id="ps5-jailbreak"><h3>Jailbreak — PS5</h3><p>گونجاندن ب وەشانا Firmware و مۆدێلا ئامێرێ تە گرێدایە. هەمی وەشان پشتەڤانی ناکەن.</p></div>
+<div class="details" id="ps5-payloads"><h3>Payloads — PS5</h3><p>تەنێ Payload ـێن پشتڕاستکری و گونجاو بکار بینە.</p></div>
+<div class="details" id="ps5-tools"><h3>Tools — PS5</h3><p>بۆ زانیاری و هەلبژارتنا ئامرازێ گونجاو پەیوەندیێ ب مە بکە.</p></div>
+<div class="details" id="ps5-homebrew"><h3>Homebrew — PS5</h3><p>گونجاندنا بەرنامەیان ب وەشانا سیستەمێ گرێدایە.</p></div>
+<div class="details" id="ps5-firmware"><h3>Firmware — PS5</h3><p>ژمارا Firmware د Settings، پاشان System و System Software و Console Information دەرکەڤیت.</p></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>پەیوەندیێ ب مە بکە</h2>
+<p>بۆ پرسیار و زانیاریێن زیاتر، پەیوەندیێ ب مە بکە.</p>
+<a href="https://wa.me/9647504094862">WhatsApp</a>
+<a class="call" href="tel:07504094862">تەلەفون بکە</a>
+<p><strong dir="ltr">0750 409 4862</strong></p>
+</section>
+<p style="text-align:center"><small>نڤیسینگەها هەڤاڵ</small></p>
+</main>
 </body>
-</html>
+</html>'''
+path = Path("/mnt/data/haval-playstation-browser-friendly.html")
+path.write_text(html, encoding="utf-8")
+print(path)
