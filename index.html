@@ -1,6 +1,11 @@
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
 
-<!DOCTYPE html>
-<html lang="ku" dir="rtl">
+out = Path("/mnt/data/nashwan_offline_ready")
+out.mkdir(exist_ok=True)
+
+html = """<!DOCTYPE html>
+<html lang="ku" dir="rtl" manifest="cache.appcache">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,3 +89,27 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+"""
+
+manifest = """CACHE MANIFEST
+# Nashwan Slevaney offline cache v1
+
+CACHE:
+./
+./index.html
+
+NETWORK:
+https://patnawa.github.io/GoldhenPS4/g2all/
+https://ntfargo.github.io/Relapse-Exploit/
+*
+"""
+
+(out / "index.html").write_text(html, encoding="utf-8")
+(out / "cache.appcache").write_text(manifest, encoding="utf-8", newline="\n")
+zip_path = Path("/mnt/data/Nashwan-Slevaney-files.zip")
+with ZipFile(zip_path, "w", ZIP_DEFLATED) as z:
+    z.write(out / "index.html", "index.html")
+    z.write(out / "cache.appcache", "cache.appcache")
+
+print("Created:", zip_path)
+print("Contains: index.html, cache.appcache")
