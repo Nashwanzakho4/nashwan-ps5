@@ -1,0 +1,10 @@
+
+CACHE MANIFEST
+# Nashwan Slevaney offline cache v1
+
+CACHE:
+./
+./index.html
+
+NETWORK:
+*
