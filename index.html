@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -69,6 +70,17 @@ target="_blank">Jailbreak</a>
 <a href="https://www.instagram.com/nashwan._.slevaney/" target="_blank">Instagram</a>
 </div>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.log("Offline system:", error);
+      });
+  });
+}
+</script>
 
 </body>
 </html>
