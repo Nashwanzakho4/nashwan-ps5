@@ -9,9 +9,7 @@
 <title>ŅÄŚĦŴÄŅ ŚĻËVÄŅËŸ</title>
 
 <style>
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
  margin:0;
@@ -32,10 +30,10 @@ h1{
 
 .subtitle{
  font-size:20px;
- color:#fff;
+ color:white;
 }
 
-.card,.contact{
+.card{
  max-width:450px;
  margin:25px auto;
  padding:25px 20px;
@@ -60,44 +58,25 @@ h2{
  font-weight:bold;
 }
 
-.social{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin-top:20px;
-}
-
-.social a{
- color:white;
- text-decoration:none;
- background:#17415d;
- border:1px solid #00bde8;
- padding:14px 15px;
- border-radius:12px;
- font-size:16px;
- font-weight:bold;
-}
-
-.phone{
- display:block;
- color:white;
- font-size:22px;
- font-weight:bold;
- text-decoration:none;
- margin-top:15px;
- direction:ltr;
-}
-
-/* QR CODE */
 .qr-code{
- width:220px;
+ width:300px;
  max-width:100%;
  height:auto;
  background:white;
  padding:10px;
- border-radius:12px;
- margin:15px auto;
+ border-radius:15px;
+ margin:20px auto;
+ display:block;
+}
+
+.qr-banner{
+ background:#00d9ed;
+ color:#001521;
+ padding:18px 10px;
+ margin-top:20px;
+ font-size:20px;
+ font-weight:900;
+ border-radius:5px;
 }
 </style>
 </head>
@@ -106,7 +85,7 @@ h2{
 
 <h1>ŅÄŚĦŴÄŅ ŚĻËVÄŅËŸ</h1>
 
-<p class="subtitle"> بخيرهاتن بو ويبسايتي من </p>
+<p class="subtitle">بخيرهـاتن بو ويبسايتي من</p>
 
 <div class="card">
 <h2>PlayStation 4</h2>
@@ -123,45 +102,34 @@ href="https://manos555555.github.io/Relapse-Exploit/"
 target="_blank">Jailbreak</a>
 </div>
 
-<!-- QR CODE - WEBSITE -->
+<!-- QR CODE -->
 <div class="card">
+
+<h1>ŅÄŚĦŴÄŅ ŚĻËVÄŅËŸ</h1>
+
 <h2>QR Code</h2>
-<p>ب ريكا كاميرا موبايلي سكان بكه </p>
+
+<p>بريكا موبايلي سکان بکە 📱</p>
 
 <img
+src="./qr.png"
 class="qr-code"
-src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fnashwanzakho4.github.io%2Fnashwan-ps5%2F"
-alt="Nashwan Slevaney Website QR Code">
+alt="Nashwan Slevaney QR Code">
 
-<p>سه ره دانا ويبسايت من بكه 🔥</p>
+<div class="qr-banner">
+ژمارەی مۆبایل و واتساپ و ئینستاگرام و تیکتۆک
 </div>
 
-<div class="contact">
-<h2>بو هه ر بسياره كي په يوه ندي من بكه</h2>
-
-<a class="phone"
-href="tel:07507346457">0750 734 6457</a>
-
-<div class="social">
-<a href="https://wa.me/9647507346457"
-target="_blank">WhatsApp</a>
-
-<a href="https://www.tiktok.com/@nashwan_slevaney"
-target="_blank">TikTok</a>
-
-<a href="https://www.instagram.com/nashwan._.slevaney/"
-target="_blank">Instagram</a>
-</div>
 </div>
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(function(error) {
-        console.log("Offline system:", error);
-      });
-  });
+ window.addEventListener("load", function () {
+  navigator.serviceWorker.register("./sw.js")
+   .catch(function(error) {
+    console.log("Offline system:", error);
+   });
+ });
 }
 </script>
 
