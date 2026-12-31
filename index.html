@@ -42,10 +42,29 @@ allow="autoplay; fullscreen"></iframe>
 <div class="card">
 <h2>PlayStation 5</h2>
 <p>Firmware 7.00 - 13.60</p>
-<a class="jailbreak" href="https://manos555555.github.io/Relapse-Exploit/" target="_blank" rel="noopener">Jailbreak</a>
+<button class="jailbreak" style="width:100%;border:0;cursor:pointer;" onclick="openPS5Host('relapse')">Jailbreak</button>
 
 <p>Firmware 14.xx</p>
-<a class="jailbreak" href="https://breadjs.github.io/elnino/" target="_blank" rel="noopener">ElNino Jailbreak</a>
+<button class="jailbreak" style="width:100%;border:0;cursor:pointer;" onclick="openPS5Host('elnino')">ElNino Jailbreak</button>
+
+<div id="ps5Host" style="display:none;margin-top:20px;">
+<iframe id="ps5HostFrame" title="PS5 Jailbreak Host"
+style="width:100%;height:700px;border:0;background:white;"
+allow="autoplay;fullscreen;gamepad"></iframe>
+</div>
+
+<script>
+function openPS5Host(host) {
+ var urls = {
+  relapse: "https://manos555555.github.io/Relapse-Exploit/",
+  elnino: "https://breadjs.github.io/elnino/"
+ };
+ var panel = document.getElementById("ps5Host");
+ document.getElementById("ps5HostFrame").src = urls[host];
+ panel.style.display = "block";
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+</script>
 </div>
 
 <div class="card">
